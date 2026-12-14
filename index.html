@@ -1,303 +1,1363 @@
 <!DOCTYPE html>
-<!--
-  RINALDI VISUALS — portfolio 2026
-  Direzione: "Luce diffusa" — immagini che vanno a fuoco, linee morbide, rosso come unica fonte di calore.
-  File: index.html (struttura) · style.css (stile) · main.js (motion, lingua, avatar)
--->
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rinaldi Visuals — Cristian Rinaldi, graphic designer a Foggia</title>
-<meta name="description" content="Portfolio di Cristian Rinaldi, graphic designer e visual director a Foggia: identità visive, editoria, web app, fotografia e motion.">
-<meta name="theme-color" content="#1A1A1A">
-<meta property="og:title" content="Rinaldi Visuals — Cristian Rinaldi">
-<meta property="og:description" content="Graphic designer e visual director a Foggia. Identità visive, editoria, web, fotografia, motion.">
-<meta property="og:image" content="assets/ritratto.jpg">
-<link rel="icon" type="image/png" href="assets/logo-mark.png">
-<link rel="apple-touch-icon" href="assets/logo-mark.png">
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Cristian Rinaldi — Rinaldi Visuals · Graphic Designer &amp; Video Editor</title>
+<meta name="description" content="Cristian Rinaldi — graphic designer e video editor freelance a Biccari, Foggia. Spot video, contenuti social, identità visive e fotografia. Rinaldi Visuals e Rinaldi Mono."/>
+<meta name="author" content="Cristian Rinaldi"/>
+<meta name="theme-color" content="#000000"/>
+<meta property="og:title" content="Cristian Rinaldi — Rinaldi Visuals"/>
+<meta property="og:description" content="Graphic designer e video editor freelance. Spot video, contenuti social, identità visive e fotografia."/>
+<meta property="og:type" content="website"/>
+<meta property="og:image" content="assets/ritratto-mono.jpg"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Helvetica' font-weight='700' font-size='14' fill='%23fff'>R<tspan fill='%23E8000E'>.</tspan></text></svg>"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
 
-<link rel="preload" as="font" type="font/woff2" href="fonts/bricolage-grotesque-latin-opsz-normal.woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css">
-<link rel="preload" as="image" href="assets/ritratto.jpg">
-<link rel="stylesheet" href="style.css">
-</head>
+<style>
+/* ══════════════════════════════════════════════
+   RINALDI — 2026
+   Impianto da pagina prodotto Apple · dark · oro
+   ══════════════════════════════════════════════ */
+:root{
+  --black:#000;
+  --near:#0b0b0d;
+  --card:#101013;
+  --card-2:#16161a;
+  --ink:#1d1d1f;
+  --paper:#f5f5f7;
+  --white:#fff;
+  --gray:#86868b;
+  --gray-2:#6e6e73;
+  --dim:rgba(255,255,255,.56);
+  --hair:rgba(0,0,0,.09);
+  --hair-inv:rgba(255,255,255,.14);
+  --red:#E8000E;        /* rosso del brand, come su main */
+  --red-lit:#FF4438;    /* variante chiara: testi piccoli su nero */
+  --red-deep:#C2000C;   /* su fondo chiaro */
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Segoe UI',sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-io:cubic-bezier(.4,0,.2,1);
+  --nav-h:48px;
+  --sub-h:52px;
+  --r:18px;
+  --r-lg:28px;
+  --gut:max(22px,5vw);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--nav-h) + var(--sub-h) + 10px)}
+a,button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{
+  font-family:var(--font);background:var(--black);color:var(--paper);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  font-synthesis-weight:none;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+@supports (overflow-x:clip){body{overflow-x:clip}}  /* sticky sub-nav */
+html.lb-open,body.lb-open{overflow:hidden}
+:focus-visible{outline:2px solid var(--red-lit);outline-offset:3px;border-radius:6px}
 
-<body data-theme="dark">
+/* ── LOADER ── */
+.loader{position:fixed;inset:0;z-index:3000;background:var(--black);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .7s var(--ease-io),visibility .7s}
+.loader.done{opacity:0;visibility:hidden}
+.loader-mark{display:flex;flex-direction:column;align-items:center;gap:1.1rem;
+  opacity:0;animation:loadIn 1s var(--ease) .1s forwards}
+.loader-mark img{width:clamp(58px,9vw,84px);height:auto}
+.loader-mark span{font-size:clamp(.72rem,2vw,.9rem);font-weight:600;letter-spacing:.42em;
+  text-transform:uppercase;color:#fff;padding-left:.42em}
+.loader-mark em{font-style:normal;color:var(--red)}
+@keyframes loadIn{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 
-<a class="skip" href="#works" data-i18n="skip">Vai ai lavori</a>
+/* ── GLOBAL NAV (barra sottile, stile apple.com) ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1200;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--gut);
+  background:rgba(0,0,0,.72);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.08)}
+.nav-logo{display:flex;align-items:center;gap:9px;text-decoration:none;
+  font-size:.82rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff}
+.nav-logo img{height:24px;width:auto;transition:transform .4s var(--ease)}
+.nav-logo:hover img{transform:scale(1.1)}
+.nav-logo b{color:var(--red);font-size:1.3em;line-height:0}
+.nav-links{display:flex;gap:clamp(1rem,2.6vw,2.2rem);list-style:none}
+.nav-links a{font-size:.76rem;font-weight:400;letter-spacing:.01em;text-decoration:none;
+  color:var(--dim);transition:color .3s}
+.nav-links a:hover{color:#fff}
+.nav-right{display:flex;align-items:center;gap:.8rem}
+.lang{display:flex;border:1px solid var(--hair-inv);border-radius:980px;overflow:hidden}
+.lang button{background:none;border:none;color:var(--dim);font-family:var(--font);
+  font-size:.62rem;font-weight:700;letter-spacing:.09em;padding:.34rem .62rem;cursor:pointer;
+  transition:background .3s,color .3s}
+.lang button.active{background:#fff;color:#000}
+.burger{display:none;background:none;border:none;width:32px;height:32px;position:relative;cursor:pointer}
+.burger span{position:absolute;left:6px;right:6px;height:1.5px;background:#fff;border-radius:2px;
+  transition:transform .35s var(--ease),opacity .3s}
+.burger span:nth-child(1){top:12px}.burger span:nth-child(2){top:19px}
+.burger.open span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.burger.open span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:860px){.nav-links{display:none}.burger{display:block}}
+@media(max-width:420px){.nav-logo span{display:none}}
 
-<!-- ═════ LOADER ═════ -->
+/* ── SUB-NAV PRODOTTO (sticky, il pattern chiave Apple) ── */
+.sub{position:sticky;top:var(--nav-h);z-index:1100;height:var(--sub-h);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:0 var(--gut);
+  background:rgba(10,10,12,.82);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid rgba(255,255,255,.1)}
+.sub-name{font-size:clamp(.95rem,2.4vw,1.32rem);font-weight:600;letter-spacing:-.022em;color:#fff;white-space:nowrap}
+.sub-acts{display:flex;align-items:center;gap:.5rem;flex-shrink:0}
+.sub-acts a{font-size:.74rem;font-weight:500;text-decoration:none;border-radius:980px;
+  padding:.4rem .88rem;white-space:nowrap;transition:background .3s,color .3s,border-color .3s,transform .3s}
+.sub-ghost{color:#fff;border:1px solid rgba(255,255,255,.28)}
+.sub-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
+.sub-ghost.on{background:#fff;color:#000;border-color:#fff}
+.sub-solid{background:var(--red);color:#fff;border:1px solid var(--red);font-weight:600}
+.sub-solid:hover{background:#fff;color:#000;border-color:#fff;transform:scale(1.04)}
+@media(max-width:560px){
+  .sub{padding-left:20px;padding-right:20px}
+  .sub-acts a{font-size:.68rem;padding:.36rem .7rem}
+}
+@media(max-width:480px){.sub-name{font-size:.9rem}}
+@media(max-width:360px){.sub-name{display:none}.sub-acts{width:100%;justify-content:space-between}}
+
+/* ── DRAWER ── */
+.drawer{position:fixed;inset:0;z-index:1150;background:rgba(0,0,0,.94);
+  backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);
+  display:flex;flex-direction:column;justify-content:center;padding:0 9vw;gap:.3rem;
+  opacity:0;visibility:hidden;transition:opacity .45s var(--ease-io),visibility .45s}
+.drawer.open{opacity:1;visibility:visible}
+.drawer a{font-size:clamp(1.8rem,8vw,2.8rem);font-weight:600;letter-spacing:-.03em;
+  text-decoration:none;color:#fff;padding:.3rem 0;opacity:0;transform:translateY(20px);
+  transition:opacity .5s var(--ease),transform .5s var(--ease),color .3s}
+.drawer.open a{opacity:1;transform:none}
+.drawer.open a:nth-child(2){transition-delay:.05s}
+.drawer.open a:nth-child(3){transition-delay:.1s}
+.drawer.open a:nth-child(4){transition-delay:.15s}
+.drawer.open a:nth-child(5){transition-delay:.2s}
+.drawer.open a:nth-child(6){transition-delay:.25s}
+.drawer.open a:nth-child(7){transition-delay:.3s}
+.drawer a:hover{color:var(--red)}
+.drawer-foot{position:absolute;bottom:7vh;left:9vw;font-size:.68rem;color:var(--gray);
+  letter-spacing:.16em;text-transform:uppercase}
+
+/* ── REVEAL ── */
+.rv{opacity:0;transform:translateY(30px);filter:blur(5px);
+  transition:opacity .9s var(--ease),transform .9s var(--ease),filter .9s var(--ease)}
+.rv.in{opacity:1;transform:none;filter:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.34s}
+
+/* ── TIPOGRAFIA & SHELL ── */
+.sec{padding:clamp(4.5rem,11vw,9rem) var(--gut);position:relative}
+.sec-tight{padding-top:clamp(2rem,5vw,4rem)}
+.light{background:var(--paper);color:var(--ink)}
+.near{background:var(--near)}
+.wrap{max-width:1100px;margin:0 auto}
+.wrap-wide{max-width:1320px;margin:0 auto}
+.eyebrow{display:block;font-size:clamp(.82rem,1.9vw,1.05rem);font-weight:600;letter-spacing:-.01em;
+  color:var(--gray);margin-bottom:.5rem}
+.eyebrow.acc{color:var(--red-lit)}
+.display{font-size:clamp(2.3rem,7.2vw,5rem);font-weight:700;letter-spacing:-.038em;line-height:1.06}
+.h2{font-size:clamp(1.9rem,5.4vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.08}
+.light .h2,.light .display{color:var(--ink)}
+.h3{font-size:clamp(1.25rem,2.8vw,1.9rem);font-weight:600;letter-spacing:-.028em;line-height:1.16}
+.soft{color:var(--gray)}
+.lead{font-size:clamp(1.02rem,1.9vw,1.3rem);line-height:1.6;color:var(--dim);letter-spacing:-.012em;max-width:62ch}
+.light .lead{color:var(--gray-2)}
+.fine{font-size:.76rem;line-height:1.5;color:var(--gray)}
+
+/* paragrafo che si illumina sullo scroll (pattern Apple) */
+.lede{font-size:clamp(1.45rem,4.1vw,2.9rem);font-weight:600;letter-spacing:-.032em;line-height:1.26;
+  max-width:19ch;margin:0 auto}
+.lede.wide{max-width:26ch}
+.lede .w{color:rgba(255,255,255,.2);transition:color .35s linear}
+.lede .w.lit{color:#fff}
+.lede .w.accent.lit{color:var(--red-lit)}
+.light .lede .w{color:rgba(29,29,31,.17)}
+.light .lede .w.lit{color:var(--ink)}
+.light .lede .w.accent.lit{color:var(--red-deep)}
+
+/* ── BOTTONI / LINK ── */
+.btn{display:inline-flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:500;
+  text-decoration:none;border-radius:980px;padding:.78rem 1.5rem;transition:background .3s,color .3s,transform .3s,border-color .3s}
+.btn-red{background:var(--red);color:#fff;font-weight:600}
+.btn-red:hover{background:#fff;color:#000;transform:scale(1.03)}
+.btn-line{border:1px solid rgba(255,255,255,.32);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.light .btn-line{border-color:rgba(0,0,0,.26);color:var(--ink)}
+.light .btn-line:hover{background:rgba(0,0,0,.06);border-color:var(--ink)}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lnk{display:inline-flex;align-items:center;gap:.3rem;color:var(--red-lit);text-decoration:none;
+  font-size:clamp(.95rem,1.8vw,1.14rem);font-weight:400;transition:opacity .3s}
+.lnk:hover{opacity:.72}
+.lnk::after{content:'›';font-size:1.15em;line-height:0;transform:translateY(-1px)}
+.light .lnk{color:var(--red-deep)}
+.lnk-row{display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;margin-top:1.8rem}
+
+/* ── HERO ── */
+.hero{position:relative;padding:clamp(3.5rem,9vw,6rem) var(--gut) 0;text-align:center;overflow:hidden}
+.hero-glow{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0}
+.hero-glow.a{width:58vw;height:58vw;background:rgba(232,0,14,.16);top:-16vw;left:-14vw}
+.hero-glow.b{width:44vw;height:44vw;background:rgba(232,0,14,.09);top:8vw;right:-12vw}
+.hero-in{position:relative;z-index:1;max-width:1000px;margin:0 auto}
+.hero-eyebrow{display:block;font-size:clamp(.95rem,2.2vw,1.3rem);font-weight:600;color:var(--red-lit);
+  letter-spacing:-.01em;margin-bottom:.4rem}
+.hero-h1{font-size:clamp(2.7rem,9.6vw,6.6rem);font-weight:700;letter-spacing:-.045em;line-height:1}
+.hero-h1 .sh{display:block;color:var(--gray)}
+.hero-sub{margin:1.5rem auto 0;font-size:clamp(1rem,2.1vw,1.32rem);line-height:1.55;
+  color:var(--dim);max-width:46ch;letter-spacing:-.012em}
+.hero-ctas{display:flex;gap:1.6rem;justify-content:center;flex-wrap:wrap;margin-top:1.5rem}
+.hero-shot{margin:clamp(2.2rem,6vw,4rem) auto 0;max-width:560px;position:relative;z-index:1}
+.hero-shot img{width:100%;border-radius:var(--r-lg);
+  mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)}
+@media(max-width:600px){.hero-ctas{gap:1.1rem}}
+
+/* ── RAIL (carosello orizzontale) ── */
+.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;
+  margin-bottom:clamp(1.4rem,3vw,2.2rem)}
+.rail-nav{display:flex;gap:.5rem;flex-shrink:0}
+.rail-btn{width:36px;height:36px;border-radius:50%;border:none;cursor:pointer;
+  background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;
+  transition:background .3s,opacity .3s}
+.rail-btn:hover:not(:disabled){background:rgba(255,255,255,.26)}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.light .rail-btn{background:rgba(0,0,0,.08);color:var(--ink)}
+.light .rail-btn:hover:not(:disabled){background:rgba(0,0,0,.16)}
+.rail{display:flex;gap:clamp(.7rem,1.5vw,1.1rem);overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-ms-overflow-style:none;padding-bottom:.4rem;
+  margin-left:calc(-1 * var(--gut));margin-right:calc(-1 * var(--gut));
+  padding-left:var(--gut);padding-right:var(--gut);scroll-padding-left:var(--gut)}
+.rail::-webkit-scrollbar{display:none}
+.rail.dragging{scroll-snap-type:none;cursor:grabbing}
+.rail>*{scroll-snap-align:start;flex:0 0 auto}
+
+/* card progetto */
+.pcard{width:min(80vw,330px);border-radius:var(--r);overflow:hidden;background:var(--card);
+  border:1px solid var(--hair-inv);cursor:pointer;position:relative;
+  transition:transform .5s var(--ease),border-color .4s}
+.pcard:hover{transform:translateY(-5px);border-color:rgba(255,255,255,.3)}
+.pcard-img{aspect-ratio:4/5;overflow:hidden;background:#000}
+.pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
+.pcard:hover .pcard-img img{transform:scale(1.05)}
+.pcard-txt{padding:1rem 1.15rem 1.25rem}
+.pcard-txt .k{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red-lit);display:block;margin-bottom:.4rem}
+.pcard-txt h4{font-size:1.02rem;font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.3}
+.pcard-txt p{font-size:.84rem;line-height:1.5;color:var(--gray);margin-top:.35rem}
+
+/* card servizio (testo lungo) */
+.scard{width:min(84vw,400px);border-radius:var(--r);background:var(--card);
+  border:1px solid var(--hair-inv);padding:clamp(1.4rem,2.6vw,1.9rem);display:flex;flex-direction:column;gap:.7rem}
+.scard .ico{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;
+  background:rgba(232,0,14,.16);color:var(--red-lit);margin-bottom:.3rem}
+.scard .ico svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.scard h4{font-size:1.1rem;font-weight:600;letter-spacing:-.022em;color:#fff}
+.scard p{font-size:.9rem;line-height:1.58;color:var(--gray)}
+.scard .tags{margin-top:auto;padding-top:.6rem;display:flex;flex-wrap:wrap;gap:.35rem}
+.scard .tags span{font-size:.66rem;font-weight:500;color:var(--dim);
+  border:1px solid var(--hair-inv);border-radius:980px;padding:.26rem .6rem}
+
+/* foto mono */
+.fcard{width:min(78vw,300px);border-radius:var(--r);overflow:hidden;position:relative;cursor:pointer;
+  background:#000;border:1px solid rgba(255,255,255,.1)}
+.fcard img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(1) contrast(1.06);
+  transition:filter .6s var(--ease),transform 1s var(--ease)}
+.fcard:hover img{filter:grayscale(0) contrast(1);transform:scale(1.04)}
+.fcard .n{position:absolute;left:12px;top:10px;font-size:.62rem;font-weight:700;letter-spacing:.14em;
+  color:rgba(255,255,255,.8);mix-blend-mode:difference}
+.rail-bar{height:2px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:1.3rem;overflow:hidden}
+.rail-bar i{display:block;height:100%;width:0;background:var(--red);border-radius:2px;transition:width .18s linear}
+.light .rail-bar{background:rgba(0,0,0,.1)}
+.light .rail-bar i{background:var(--red-deep)}
+
+/* ── STAT TILES ── */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.5vw,1.1rem);
+  margin-top:clamp(2rem,4vw,3rem)}
+.stat{background:var(--card);border:1px solid var(--hair-inv);border-radius:var(--r);
+  padding:clamp(1.3rem,2.6vw,2rem);display:flex;flex-direction:column;gap:.3rem}
+.stat .pre{font-size:.72rem;font-weight:500;color:var(--gray)}
+.stat .big{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1.05}
+.stat .big em{font-style:normal;color:var(--red-lit)}
+.stat .cap{font-size:.78rem;line-height:1.45;color:var(--gray);margin-top:.15rem}
+@media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:420px){.stats{grid-template-columns:1fr}}
+
+/* ── BENTO COMPETENZE ── */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.6rem,1.3vw,.95rem);
+  margin-top:clamp(2rem,4vw,3rem)}
+.bt{background:var(--card);border:1px solid var(--hair-inv);border-radius:var(--r);
+  padding:clamp(1.1rem,2.2vw,1.6rem);display:flex;flex-direction:column;gap:.55rem;
+  transition:background .4s,border-color .4s,transform .5s var(--ease)}
+.bt:hover{background:var(--card-2);border-color:rgba(255,255,255,.3);transform:translateY(-4px)}
+.bt .ico{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;
+  background:rgba(232,0,14,.16);color:var(--red-lit)}
+.bt .ico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.bt h4{font-size:.98rem;font-weight:600;letter-spacing:-.02em;color:#fff}
+.bt p{font-size:.82rem;line-height:1.52;color:var(--gray)}
+.bt.w3{grid-column:span 3}.bt.w2{grid-column:span 2}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}.bt.w3,.bt.w2{grid-column:span 1}}
+@media(max-width:480px){.bento{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.6rem}
+.chips span{font-size:.8rem;font-weight:500;color:var(--dim);border:1px solid var(--hair-inv);
+  border-radius:980px;padding:.5rem .95rem;transition:background .3s,border-color .3s,color .3s}
+.chips span:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.34);color:#fff}
+.chips span.key{color:#fff;background:var(--red);border-color:var(--red);font-weight:600}
+
+/* ── TIMELINE ── */
+.tl{margin-top:clamp(2.2rem,4vw,3.2rem);border-top:1px solid var(--hair-inv)}
+.tl-row{display:grid;grid-template-columns:150px 1fr auto;gap:1.5rem;align-items:baseline;
+  padding:clamp(1.25rem,2.4vw,1.8rem) .3rem;border-bottom:1px solid var(--hair-inv);
+  transition:background .35s,padding-left .35s var(--ease)}
+.tl-row:hover{background:rgba(255,255,255,.03);padding-left:1rem}
+.tl-y{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--red-lit);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-b h4{font-size:clamp(1.05rem,2.1vw,1.42rem);font-weight:600;letter-spacing:-.025em;color:#fff;margin-bottom:.3rem}
+.tl-b p{font-size:.89rem;line-height:1.6;color:var(--gray);max-width:64ch}
+.tl-t{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
+  border:1px solid var(--hair-inv);border-radius:980px;padding:.34rem .72rem;white-space:nowrap}
+@media(max-width:760px){.tl-row{grid-template-columns:1fr;gap:.45rem}.tl-t{display:none}.tl-row:hover{padding-left:.3rem}}
+
+/* ── FACTS ── */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem;margin-top:clamp(1.8rem,3.5vw,2.6rem)}
+.facts div{background:var(--card);border:1px solid var(--hair-inv);border-radius:14px;padding:.9rem 1.1rem}
+.facts dt{font-size:.6rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gray);margin-bottom:.3rem}
+.facts dd{font-size:.9rem;font-weight:500;color:#fff;letter-spacing:-.012em;line-height:1.45}
+@media(max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.facts{grid-template-columns:1fr}}
+
+/* ── METODO ── */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.7rem,1.5vw,1.1rem);margin-top:clamp(2rem,4vw,3rem)}
+.step{background:#fff;border:1px solid var(--hair);border-radius:var(--r);padding:clamp(1.5rem,3vw,2.3rem);
+  transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.step:hover{transform:translateY(-5px);box-shadow:0 22px 54px rgba(0,0,0,.09)}
+.step .n{font-size:.68rem;font-weight:700;letter-spacing:.22em;color:var(--red-deep);
+  display:inline-block;margin-bottom:2.2rem;border:1px solid rgba(194,0,12,.42);border-radius:980px;padding:.34rem .72rem}
+.step h4{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600;letter-spacing:-.025em;color:var(--ink);margin-bottom:.55rem}
+.step p{font-size:.92rem;line-height:1.62;color:var(--gray-2)}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+
+/* ── MONDI (split visuals / mono) ── */
+.world{border-top:1px solid var(--hair-inv)}
+.world-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:700;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red-lit);margin-bottom:1rem}
+.world-tag b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:var(--red);color:#fff;font-size:.64rem;font-weight:800;letter-spacing:0}
+.world-head{max-width:900px}
+.world-head .lead{margin-top:1.1rem}
+.mono-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.6rem,4vw,3.4rem);
+  align-items:center;margin-top:clamp(2rem,4vw,3rem)}
+.mono-split img{width:100%;border-radius:var(--r-lg);filter:grayscale(1) contrast(1.05)}
+@media(max-width:820px){.mono-split{grid-template-columns:1fr}}
+
+/* ── CONTATTI ── */
+.contact{text-align:center}
+.mail{display:inline-block;font-size:clamp(1.3rem,4.4vw,2.9rem);font-weight:600;letter-spacing:-.035em;
+  color:var(--ink);text-decoration:none;position:relative;word-break:break-word}
+.mail::after{content:'';position:absolute;left:0;right:0;bottom:-.1em;height:2px;background:var(--red-deep);
+  transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.mail:hover::after{transform:scaleX(1)}
+.crow{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
+.chip{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--hair);
+  border-radius:980px;padding:.78rem 1.3rem;font-size:.88rem;font-weight:500;color:var(--ink);
+  text-decoration:none;transition:transform .3s,box-shadow .3s,background .3s,border-color .3s}
+.chip:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
+.chip.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
+.chip.hot:hover{background:var(--red-deep);border-color:var(--red-deep);color:#000}
+.chip svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.place{margin-top:2.6rem;font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
+
+/* ── FOOTER (accordion stile Apple) ── */
+footer{background:var(--near);border-top:1px solid var(--hair-inv);
+  padding:clamp(2.4rem,5vw,3.4rem) var(--gut) clamp(2rem,4vw,3rem)}
+.foot-in{max-width:1100px;margin:0 auto}
+.crumb{display:flex;align-items:center;gap:.5rem;font-size:.74rem;color:var(--gray);margin-bottom:1.6rem;flex-wrap:wrap}
+.crumb img{height:14px;width:auto;opacity:.85}
+.crumb span{color:var(--gray)}
+.crumb a{color:var(--gray);text-decoration:none}
+.crumb a:hover{color:#fff;text-decoration:underline}
+.acc{border-top:1px solid var(--hair-inv)}
+.acc details{border-bottom:1px solid var(--hair-inv)}
+.acc summary{list-style:none;cursor:pointer;padding:.95rem .2rem;font-size:.86rem;font-weight:500;color:#fff;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .cv{width:12px;height:12px;flex:none;transition:transform .35s var(--ease);
+  stroke:var(--gray);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acc details[open] summary .cv{transform:rotate(180deg)}
+.acc ul{list-style:none;padding:0 .2rem 1.1rem;display:flex;flex-direction:column;gap:.62rem}
+.acc ul a{font-size:.82rem;color:var(--gray);text-decoration:none;transition:color .3s}
+.acc ul a:hover{color:#fff;text-decoration:underline}
+.foot-note{margin-top:1.8rem;display:flex;flex-direction:column;gap:.55rem}
+.foot-note p{font-size:.72rem;line-height:1.55;color:var(--gray)}
+.foot-bar{margin-top:1.4rem;padding-top:1.2rem;border-top:1px solid var(--hair-inv);
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.72rem;color:var(--gray)}
+.foot-bar b{display:inline-flex;align-items:center;gap:.5rem;font-weight:600;color:#fff;letter-spacing:.12em;text-transform:uppercase;font-size:.7rem}
+.foot-bar b img{height:17px;width:auto}
+
+/* ── CTA FLOTTANTE ── */
+.dock{position:fixed;left:50%;bottom:max(16px,2.4vh);transform:translate(-50%,130%);z-index:900;
+  display:inline-flex;align-items:center;gap:.7rem;background:rgba(22,22,26,.86);
+  backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);
+  border:1px solid rgba(255,255,255,.18);border-radius:980px;padding:.46rem .46rem .46rem 1.15rem;
+  transition:transform .55s var(--ease),opacity .4s;opacity:0;max-width:calc(100vw - 32px)}
+.dock.show{transform:translate(-50%,0);opacity:1}
+.dock span{font-size:.82rem;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dock a{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;
+  background:var(--red);color:#fff;text-decoration:none;transition:background .3s,transform .3s}
+.dock a:hover{background:#fff;color:#000;transform:scale(1.08)}
+.dock a svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dock .x{background:none;border:none;color:var(--gray);cursor:pointer;font-size:1rem;line-height:1;
+  padding:.3rem .5rem;flex:none}
+.dock .x:hover{color:#fff}
+
+/* ── LIGHTBOX ── */
+.lb{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.96);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:center;padding:4vh 4vw;
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease-io),visibility .4s}
+.lb.open{opacity:1;visibility:visible}
+.lb img{max-width:100%;max-height:92vh;object-fit:contain;border-radius:10px;
+  transform:scale(.96);transition:transform .45s var(--ease)}
+.lb.open img{transform:scale(1)}
+.lb-x{position:absolute;top:max(16px,2.5vh);right:max(16px,2.5vw);width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,.14);border:none;color:#fff;font-size:1.1rem;cursor:pointer;
+  display:grid;place-items:center;transition:background .3s}
+.lb-x:hover{background:rgba(255,255,255,.3)}
+.lb-cap{position:absolute;left:0;right:0;bottom:max(14px,2.2vh);text-align:center;
+  font-size:.8rem;color:var(--gray);padding:0 6vw}
+
+/* ── TOP ── */
+.top{position:fixed;right:max(16px,2.4vw);bottom:max(16px,2.4vh);z-index:880;
+  width:40px;height:40px;border-radius:50%;border:1px solid var(--hair-inv);
+  background:rgba(22,22,26,.8);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  color:#fff;cursor:pointer;display:grid;place-items:center;
+  opacity:0;visibility:hidden;transform:translateY(10px);transition:all .4s var(--ease)}
+.top.show{opacity:1;visibility:visible;transform:none}
+.top svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ── MOBILE ── */
+.nav{height:calc(var(--nav-h) + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+.sub{top:calc(var(--nav-h) + env(safe-area-inset-top))}
+@media(max-width:600px){
+  :root{--r:16px;--r-lg:22px;--gut:20px}
+  .lede{max-width:15ch}
+  .lede.wide{max-width:19ch}
+  .hero-ctas .btn{flex:1 1 auto;justify-content:center;min-width:142px}
+  .rail-head{align-items:flex-start;flex-direction:column;gap:1rem}
+  .rail-nav{align-self:flex-end}
+  .dock{left:16px;right:16px;transform:translateY(130%);max-width:none}
+  .dock.show{transform:none}
+  .foot-bar{flex-direction:column;gap:.6rem}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;filter:none}
+}
+</style>
+<body>
+
+<!-- LOADER -->
 <div class="loader" id="loader" aria-hidden="true">
-  <img src="assets/logo-mark.png" alt="" class="loader-mark">
+  <div class="loader-mark">
+    <img src="assets/logo-mark.png" alt="" decoding="async"/>
+    <span>Rinaldi<em>.</em></span>
+  </div>
 </div>
 
-<!-- ═════ ELEMENTI FISSI ═════ -->
-<div class="progress" id="progress" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="streak" id="streak" aria-hidden="true"></div>
-<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
-
-<!-- ═════ NAVBAR ═════ -->
-<header class="nav" id="nav">
-  <a href="#top" class="nav-brand" aria-label="Rinaldi Visuals, torna su">
-    <img src="assets/logo-mark.png" alt="" class="nav-mark nav-mark--light">
-    <img src="assets/logo-mark-ink.png" alt="" class="nav-mark nav-mark--ink">
-    <span>Rinaldi Visuals</span>
+<!-- NAV GLOBALE -->
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo" aria-label="Rinaldi — Home">
+    <img src="assets/logo-mark.png" alt="Logo Rinaldi"/>
+    <span>Rinaldi<b>.</b></span>
   </a>
-  <nav class="nav-links" aria-label="Sezioni">
-    <a href="#works" data-i18n="nav_works">Lavori</a>
-    <a href="#motion" data-i18n="nav_motion">Motion</a>
-    <a href="#photo" data-i18n="nav_photo">Fotografia</a>
-    <a href="#about" data-i18n="nav_about">Chi sono</a>
-    <a href="#contact" data-i18n="nav_contact">Contatti</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Lingua / Language">
-    <span class="lang-pill" id="langPill"></span>
-    <button type="button" data-lang="it" aria-pressed="true">IT</button>
-    <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  <ul class="nav-links">
+    <li><a href="#visuals" data-i18n="nav_visuals">Visuals</a></li>
+    <li><a href="#mono" data-i18n="nav_mono">Mono</a></li>
+    <li><a href="#skills" data-i18n="nav_skills">Competenze</a></li>
+    <li><a href="#journey" data-i18n="nav_journey">Percorso</a></li>
+    <li><a href="#contact" data-i18n="nav_contact">Contatti</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang" role="group" aria-label="Lingua / Language">
+      <button id="langIt" class="active" aria-pressed="true">IT</button>
+      <button id="langEn" aria-pressed="false">EN</button>
+    </div>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
   </div>
-  <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="drawer">
-    <span></span><span></span>
-  </button>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+  <a href="#top" data-i18n="nav_home">Home</a>
+  <a href="#visuals" data-i18n="nav_visuals">Visuals</a>
+  <a href="#mono" data-i18n="nav_mono">Mono</a>
+  <a href="#skills" data-i18n="nav_skills">Competenze</a>
+  <a href="#journey" data-i18n="nav_journey">Percorso</a>
+  <a href="#contact" data-i18n="nav_contact">Contatti</a>
+  <div class="drawer-foot">Rinaldi — Biccari, Puglia</div>
+</div>
+
+<!-- SUB-NAV PRODOTTO -->
+<div class="sub" id="sub">
+  <div class="sub-name">Cristian Rinaldi</div>
+  <div class="sub-acts">
+    <a href="#visuals" class="sub-ghost" id="pillVisuals" data-i18n="pill_visuals">Visuals</a>
+    <a href="#mono" class="sub-ghost" id="pillMono" data-i18n="pill_mono">Mono</a>
+    <a href="#contact" class="sub-solid" data-i18n="pill_cta">Scrivimi</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-glow a" aria-hidden="true"></div>
+  <div class="hero-glow b" aria-hidden="true"></div>
+  <div class="hero-in">
+    <span class="hero-eyebrow rv" data-i18n="hero_eyebrow">Rinaldi Visuals</span>
+    <h1 class="hero-h1 rv d1" data-i18n-html="hero_h1">Design e video.<span class="sh">Dalla stessa testa.</span></h1>
+    <p class="hero-sub rv d2" data-i18n="hero_sub">Graphic designer e video editor freelance. Spot, contenuti social, identità visive e fotografia per aziende e attività locali.</p>
+    <div class="hero-ctas rv d3">
+      <a href="#visuals" class="btn btn-red"><span data-i18n="hero_cta1">Guarda i lavori</span>
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a href="#contact" class="btn btn-line" data-i18n="hero_cta2">Parliamone</a>
+    </div>
+  </div>
+  <figure class="hero-shot rv d4">
+    <img src="assets/ritratto-mono.jpg" alt="Cristian Rinaldi" fetchpriority="high" width="1500" height="2000"/>
+  </figure>
 </header>
 
-<div class="drawer" id="drawer" aria-hidden="true">
-  <nav aria-label="Menu mobile">
-    <a href="#works" data-i18n="nav_works">Lavori</a>
-    <a href="#motion" data-i18n="nav_motion">Motion</a>
-    <a href="#photo" data-i18n="nav_photo">Fotografia</a>
-    <a href="#about" data-i18n="nav_about">Chi sono</a>
-    <a href="#contact" data-i18n="nav_contact">Contatti</a>
-  </nav>
-  <p class="drawer-foot">rinaldicristian92@gmail.com</p>
-</div>
-
-<main>
-
-<!-- ═════ 1 · HERO ═════ -->
-<section class="hero" id="top" data-theme="dark">
-  <div class="hero-glow" id="heroGlow" aria-hidden="true"></div>
-  <figure class="hero-portrait" data-speed="-0.12">
-    <img src="assets/ritratto.jpg" alt="Ritratto di Cristian Rinaldi" width="1612" height="2000">
-  </figure>
-
-  <div class="hero-inner">
-    <p class="hero-eyebrow" data-i18n="hero_eyebrow">Graphic designer e visual director a Foggia</p>
-    <h1 class="hero-title" aria-label="Rinaldi Visuals">
-      <span class="line"><span>Rinaldi</span></span>
-      <span class="line"><span>Visuals<em class="dot">.</em></span></span>
-    </h1>
-    <p class="hero-sub" data-i18n-html="hero_sub">Costruisco identità visive che si capiscono in un secondo e si ricordano a lungo.</p>
-    <div class="hero-ctas">
-      <a href="#works" class="btn btn--solid" data-cursor="" data-i18n="hero_cta1">Guarda i lavori</a>
-      <a href="#contact" class="btn btn--ghost" data-cursor="" data-i18n="hero_cta2">Parliamone</a>
-    </div>
-  </div>
-
-  <a href="#statement" class="hero-scroll" aria-label="Scorri">
-    <span class="hero-scroll-line"></span><span data-i18n="scroll">Scorri</span>
-  </a>
-</section>
-
-<!-- ═════ STRISCIA IN MOVIMENTO ═════ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marquee">
-    <span>Brand identity</span><img src="assets/logo-mark.png" alt=""><span><i>Editoria</i></span><img src="assets/logo-mark.png" alt="">
-    <span>Web app</span><img src="assets/logo-mark.png" alt=""><span><i>Fotografia</i></span><img src="assets/logo-mark.png" alt="">
-    <span>Motion</span><img src="assets/logo-mark.png" alt=""><span><i>Social</i></span><img src="assets/logo-mark.png" alt="">
-  </div>
-</div>
-
-<!-- ═════ 2 · STATEMENT ═════ -->
-<section class="statement-sec" id="statement" data-theme="light">
-  <p class="statement" id="statementText"></p>
-</section>
-
-<!-- ═════ 3 · LAVORI ═════ -->
-<section class="works" id="works" data-theme="dark">
-  <div class="sec-head">
-    <h2 class="h2" data-i18n-html="wk_title">Lavori<br>selezionati<em class="dot">.</em></h2>
-    <p class="sec-note" data-i18n-html="wk_note">Tre progetti raccontati per intero, poi una selezione di stampa ed editoria. Tocca un lavoro per aprirlo.</p>
-  </div>
-  <div class="featured" id="featured"></div>
-  <div class="grid" id="grid"></div>
-</section>
-
-<!-- ═════ 4 · MOTION ═════ -->
-<section class="motion" id="motion" data-theme="dark">
-  <div class="motion-bgword" aria-hidden="true" data-drift="1">motion</div>
-  <div class="motion-inner">
-    <div class="motion-copy">
-      <h2 class="h2" data-i18n-html="mo_title">In<br>movimento<em class="dot">.</em></h2>
-      <p data-i18n="mo_p1">Reel, animazioni e video per i brand che seguo. Taglio, ritmo e grafica in movimento pensati per fermare il pollice nei primi due secondi.</p>
-      <ul class="motion-list" id="motionList"></ul>
-    </div>
-    <div class="motion-stage">
-      <div class="phone is-ident" id="phone" data-cursor="">
-        <!-- Ident animato in codice: 5 scene in loop da 10 secondi -->
-        <div class="ident" id="ident" aria-hidden="true">
-          <div class="id-ui id-ui-top"><span>rinaldi visuals</span><span>ident · 2026</span></div>
-          <div class="id-scene id-s1">
-            <p class="id-word id-brand"><span>B</span><span>r</span><span>a</span><span>n</span><span>d</span></p>
-          </div>
-          <div class="id-paper"></div>
-          <div class="id-scene id-s2"><p class="id-serif">editoria<em>.</em></p></div>
-          <div class="id-scene id-s3">
-            <span class="id-ring"></span><span class="id-ring id-ring2"></span>
-            <img src="assets/logo-mark.png" alt="" class="id-mark">
-            <span class="id-cut id-cut1"></span><span class="id-cut id-cut2"></span>
-          </div>
-          <div class="id-scene id-s4">
-            <div class="id-iris"><img src="assets/photo-16.jpg" alt=""></div>
-            <p class="id-mono">foto / ritratto</p>
-          </div>
-          <div class="id-scene id-s5">
-            <p class="id-word id-motion"><span>M</span><span>o</span><span>t</span><span>i</span><span>o</span><span>n</span><span class="r">.</span></p>
-          </div>
-          <span class="id-slash id-slash-a"></span>
-          <span class="id-slash id-slash-b"></span>
-          <div class="id-ui id-ui-bot"><span class="id-bar"><i></i></span></div>
-        </div>
-        <video id="motionVideo" poster="assets/maya-poster.jpg" muted loop playsinline preload="none"></video>
-        <button class="sound" id="soundBtn" type="button" aria-pressed="false">
-          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span data-i18n="mo_sound_on">Attiva audio</span>
-        </button>
-      </div>
-      <p class="motion-caption" id="motionCaption"></p>
-    </div>
+<!-- STATEMENT -->
+<section class="sec sec-tight">
+  <div class="wrap" style="text-align:center">
+    <p class="lede" id="statement"></p>
   </div>
 </section>
 
-<!-- ═════ 5 · FOTOGRAFIA ═════ -->
-<section class="photo" id="photo" data-theme="light">
-  <div class="sec-head">
-    <h2 class="h2" data-i18n-html="ph_title">Attraverso<br>l'obiettivo<em class="dot">.</em></h2>
-    <p class="sec-note" data-i18n="ph_note">Ritratti, eventi, luoghi. Trascina per scorrere, tocca una foto per ingrandirla.</p>
-  </div>
-  <div class="strip-wrap">
-    <div class="strip" id="strip" tabindex="0" aria-label="Galleria fotografica"></div>
-  </div>
-  <div class="strip-ctrl">
-    <button type="button" class="round" id="stripPrev" aria-label="Indietro">&#8592;</button>
-    <span class="strip-count"><b id="stripNow">01</b> / <span id="stripTot">19</span></span>
-    <button type="button" class="round" id="stripNext" aria-label="Avanti">&#8594;</button>
-  </div>
-</section>
-
-<!-- ═════ 6 · CHI SONO ═════ -->
-<section class="about" id="about" data-theme="dark">
-  <figure class="about-photo focus" data-speed="0.06">
-    <img src="assets/photo-11.jpg" alt="Cristian Rinaldi con la macchina fotografica" loading="lazy" width="1066" height="1600">
-  </figure>
-  <div class="about-copy">
-    <h2 class="h2" data-i18n-html="ab_title">Cristian<br>Rinaldi<em class="dot">.</em></h2>
-    <p class="lead" data-i18n-html="ab_p1">Sono un graphic designer e visual director di Foggia. Progetto identità visive, editoria, contenuti social e siti, e fotografo le persone e i luoghi che racconto.</p>
-    <p data-i18n-html="ab_p2">Mi sono diplomato Tecnico Grafico all'I.I.S. Einaudi–Grieco e oggi studio Progettazione Artistica per l'Impresa, indirizzo Graphic Design, all'Accademia di Belle Arti di Foggia.</p>
-    <p data-i18n-html="ab_p3">I miei lavori sono stati scelti per campagne ufficiali, eventi cittadini e una mostra collettiva. Oggi curo la comunicazione social di GAM Ristorazione e MyPetLab.</p>
-    <dl class="facts">
-      <div><dt data-i18n="f1_t">Base</dt><dd data-i18n="f1_d">Foggia, anche da remoto</dd></div>
-      <div><dt data-i18n="f2_t">Strumenti</dt><dd>Photoshop, Illustrator, InDesign, CapCut</dd></div>
-      <div><dt data-i18n="f3_t">Lingue</dt><dd data-i18n="f3_d">Italiano, inglese</dd></div>
+<!-- CHI SONO -->
+<section class="sec" id="about">
+  <div class="wrap">
+    <span class="eyebrow rv" data-i18n="ab_kicker">Chi sono</span>
+    <h2 class="h2 rv d1" data-i18n-html="ab_title">Un solo riferimento<br><span class="soft">per grafica e video.</span></h2>
+    <p class="lead rv d2" data-i18n-html="ab_p1" style="margin-top:1.4rem">Lavoro come <strong>graphic designer e video editor freelance</strong> con il nome Rinaldi Visuals. Realizzo spot video, contenuti social, grafiche e identità visive per aziende e attività locali — dal concept al file pronto per la messa in onda o per la stampa.</p>
+    <p class="lead rv d2" data-i18n-html="ab_p2" style="margin-top:1rem">Diplomato in Grafica e Comunicazione e iscritto all'Accademia di Belle Arti di Foggia. Patente B e auto propria: lavoro in presenza a Foggia e provincia e da remoto per tutto il resto.</p>
+    <dl class="facts rv d3">
+      <div><dt data-i18n="fc1_l">Base</dt><dd data-i18n="fc1_v">Biccari (FG), Puglia</dd></div>
+      <div><dt data-i18n="fc2_l">Esperienza</dt><dd data-i18n="fc2_v">3 anni · dal 2023</dd></div>
+      <div><dt data-i18n="fc3_l">Lingue</dt><dd data-i18n="fc3_v">Italiano · Inglese</dd></div>
+      <div><dt data-i18n="fc4_l">Patenti</dt><dd data-i18n="fc4_v">A1 · AM · B</dd></div>
+      <div><dt data-i18n="fc5_l">Disponibilità</dt><dd data-i18n="fc5_v">In presenza e da remoto</dd></div>
+      <div><dt data-i18n="fc6_l">Nato il</dt><dd data-i18n="fc6_v">12 / 11 / 2007</dd></div>
     </dl>
+    <div class="lnk-row rv d3">
+      <a class="lnk" href="assets/cv-cristian-rinaldi.png" download="CV_Cristian_Rinaldi.png" data-i18n="ab_cv">Scarica il CV</a>
+      <a class="lnk" href="#journey" data-i18n="ab_journey">Vedi il percorso</a>
+    </div>
   </div>
 </section>
 
-<!-- ═════ 7 · COME LAVORO ═════ -->
-<section class="process" id="process" data-theme="light">
-  <div class="sec-head">
-    <h2 class="h2" data-i18n-html="pr_title">Come<br>lavoro<em class="dot">.</em></h2>
-  </div>
-  <div class="steps" id="steps">
-    <svg class="steps-line" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
-      <path id="stepsPath" d="M10 150 C 160 20, 300 20, 400 110 S 640 210, 800 110 S 1060 10, 1190 90" />
-    </svg>
-    <ol>
-      <li><span class="step-n">01</span><h3 data-i18n="pr1_t">Ascolto</h3><p data-i18n="pr1_p">Capisco il tuo brand, gli obiettivi e chi deve guardarlo. Ogni progetto parte dalle domande giuste.</p></li>
-      <li><span class="step-n">02</span><h3 data-i18n="pr2_t">Direzione</h3><p data-i18n="pr2_p">Scelgo una strada visiva chiara e te la mostro prima di disegnare tutto: niente sorprese a metà lavoro.</p></li>
-      <li><span class="step-n">03</span><h3 data-i18n="pr3_t">Sviluppo</h3><p data-i18n="pr3_p">Costruisco il progetto e rifinisco ogni dettaglio finché non funziona davvero, su ogni formato.</p></li>
-      <li><span class="step-n">04</span><h3 data-i18n="pr4_t">Consegna</h3><p data-i18n="pr4_p">Ti consegno file pronti all'uso, per stampa e digitale, e resto disponibile anche dopo.</p></li>
-    </ol>
+<!-- ══ MONDO 01 — VISUALS ══ -->
+<section class="sec world near" id="visuals">
+  <div class="wrap-wide">
+    <div class="world-head">
+      <span class="world-tag rv"><b>01</b> Rinaldi Visuals</span>
+      <h2 class="h2 rv d1" data-i18n-html="v_title">Grafica, video,<br>identità<span style="color:var(--red)">.</span></h2>
+      <p class="lead rv d2" data-i18n="v_lead">Il lato che progetta e monta: spot pubblicitari e documentari, piani editoriali social, impaginati per la stampa e marchi costruiti da zero. Un linguaggio solo, su ogni formato.</p>
+      <div class="lnk-row rv d2">
+        <a class="lnk" href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener" data-i18n="v_ig">Segui @rinaldi.visuals</a>
+      </div>
+    </div>
+
+    <!-- servizi -->
+    <div style="margin-top:clamp(2.4rem,5vw,3.6rem)">
+      <div class="rail-head">
+        <h3 class="h3 rv" data-i18n="v_srv_title">Cosa faccio, nel concreto.</h3>
+        <div class="rail-nav rv">
+          <button class="rail-btn" data-rail="srv" data-dir="-1" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="rail-btn" data-rail="srv" data-dir="1" aria-label="Successivo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="rail rv d1" id="railSrv">
+        <article class="scard">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h9a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M16 10l5-3v10l-5-3z"/></svg></div>
+          <h4 data-i18n="v_s1_t">Video &amp; motion</h4>
+          <p data-i18n="v_s1_p">Spot pubblicitari e documentari: riprese anche da drone, montaggio, titoli tipografici, voce narrante e color. Dallo storyboard al file finito.</p>
+          <div class="tags" data-i18n-html="v_s1_tags"><span>Riprese</span><span>Montaggio</span><span>Motion graphics</span><span>CapCut</span></div>
+        </article>
+        <article class="scard">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".9" fill="currentColor" stroke="none"/></svg></div>
+          <h4 data-i18n="v_s2_t">Contenuti social</h4>
+          <p data-i18n="v_s2_p">Piani editoriali e produzione continuativa per GAM Ristorazione, MyPetLab e Maya Style: direzione visiva, format ricorrenti, coerenza nel tempo.</p>
+          <div class="tags" data-i18n-html="v_s2_tags"><span>Piano editoriale</span><span>Direzione visiva</span><span>Reel</span></div>
+        </article>
+        <article class="scard">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg></div>
+          <h4 data-i18n="v_s3_t">Editoria &amp; stampa</h4>
+          <p data-i18n="v_s3_p">Mappe turistiche illustrate, riviste, poster e manifesti. Gerarchia tipografica, griglie e file esecutivi pronti per la tipografia.</p>
+          <div class="tags" data-i18n-html="v_s3_tags"><span>Impaginazione</span><span>Cartografia</span><span>Esecutivi</span></div>
+        </article>
+        <article class="scard">
+          <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+          <h4 data-i18n="v_s4_t">Branding</h4>
+          <p data-i18n="v_s4_p">Loghi, etichette e sistemi di identità per aziende agroalimentari dei Monti Dauni, più i siti web che li mettono online.</p>
+          <div class="tags" data-i18n-html="v_s4_tags"><span>Logo</span><span>Etichette</span><span>Siti web</span></div>
+        </article>
+      </div>
+    </div>
+
+    <!-- lavori -->
+    <div style="margin-top:clamp(2.8rem,6vw,4.5rem)">
+      <div class="rail-head">
+        <h3 class="h3 rv" data-i18n="v_wk_title">Lavori selezionati.</h3>
+        <div class="rail-nav rv">
+          <button class="rail-btn" data-rail="wk" data-dir="-1" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="rail-btn" data-rail="wk" data-dir="1" aria-label="Successivo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="rail rv d1" id="railWk">
+        <figure class="pcard" data-full="assets/work-admo.jpg">
+          <div class="pcard-img"><img src="assets/work-admo.jpg" alt="Campagna ADMO Puglia" loading="lazy"/></div>
+          <figcaption class="pcard-txt"><span class="k" data-i18n="w1_k">Campagna</span><h4 data-i18n="w1_t">ADMO Puglia</h4><p data-i18n="w1_p">Con Gianmarco Saurino, nella comunicazione ufficiale.</p></figcaption>
+        </figure>
+        <figure class="pcard" data-full="assets/work-copertina.jpg">
+          <div class="pcard-img"><img src="assets/work-copertina.jpg" alt="Copertina editoriale" loading="lazy"/></div>
+          <figcaption class="pcard-txt"><span class="k" data-i18n="w2_k">Editoriale</span><h4 data-i18n="w2_t">Copertina</h4><p data-i18n="w2_p">Impaginato e copertina per un volume.</p></figcaption>
+        </figure>
+        <figure class="pcard" data-full="assets/work-memoria.jpg">
+          <div class="pcard-img"><img src="assets/work-memoria.jpg" alt="Poster Giornata della Memoria" loading="lazy"/></div>
+          <figcaption class="pcard-txt"><span class="k" data-i18n="w3_k">Poster</span><h4 data-i18n="w3_t">Giornata della Memoria</h4><p data-i18n="w3_p">Manifesto per la ricorrenza del 27 gennaio.</p></figcaption>
+        </figure>
+        <figure class="pcard" data-full="assets/work-manifesto.jpg">
+          <div class="pcard-img"><img src="assets/work-manifesto.jpg" alt="Manifesto Off-Road" loading="lazy"/></div>
+          <figcaption class="pcard-txt"><span class="k" data-i18n="w4_k">Poster</span><h4 data-i18n="w4_t">Manifesto Off-Road</h4><p data-i18n="w4_p">Manifesto per un evento motoristico.</p></figcaption>
+        </figure>
+        <figure class="pcard" data-full="assets/work-poster-fashion.jpg">
+          <div class="pcard-img"><img src="assets/work-poster-fashion.jpg" alt="Fashion poster" loading="lazy"/></div>
+          <figcaption class="pcard-txt"><span class="k" data-i18n="w5_k">Poster</span><h4 data-i18n="w5_t">Fashion</h4><p data-i18n="w5_p">Studio di layout fra tipografia e immagine.</p></figcaption>
+        </figure>
+        <figure class="pcard" data-full="assets/work-menu.png">
+          <div class="pcard-img"><img src="assets/work-menu.png" alt="Menù evento" loading="lazy"/></div>
+          <figcaption class="pcard-txt"><span class="k" data-i18n="w6_k">Stampa</span><h4 data-i18n="w6_t">Menù evento</h4><p data-i18n="w6_p">Menù coordinato per la ristorazione.</p></figcaption>
+        </figure>
+        <figure class="pcard" data-full="assets/work-inviti.png">
+          <div class="pcard-img"><img src="assets/work-inviti.png" alt="Inviti" loading="lazy"/></div>
+          <figcaption class="pcard-txt"><span class="k" data-i18n="w7_k">Stampa</span><h4 data-i18n="w7_t">Inviti</h4><p data-i18n="w7_p">Set di inviti con finiture coordinate.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <!-- numeri -->
+    <div class="stats">
+      <div class="stat rv"><span class="pre" data-i18n="st1_p">Freelance dal</span><span class="big">2023</span><span class="cap" data-i18n="st1_c">come Rinaldi Visuals</span></div>
+      <div class="stat rv d1"><span class="pre" data-i18n="st2_p">Circa</span><span class="big">3 <em data-i18n="st2_u">anni</em></span><span class="cap" data-i18n="st2_c">di lavoro sul campo</span></div>
+      <div class="stat rv d2"><span class="pre" data-i18n="st3_p">Maturità, seconda prova</span><span class="big">20<em>/20</em></span><span class="cap" data-i18n="st3_c">Grafica · diploma 82/100</span></div>
+      <div class="stat rv d3"><span class="pre" data-i18n="st4_p">Mappe della collana</span><span class="big">3</span><span class="cap" data-i18n="st4_c">Borghi in Piazza, progetto PNRR</span></div>
+    </div>
   </div>
 </section>
 
-<!-- ═════ 8 · ESPERIENZE ═════ -->
-<section class="journey" id="journey" data-theme="dark">
-  <div class="sec-head">
-    <h2 class="h2" data-i18n-html="jr_title">Esperienze<br>e formazione<em class="dot">.</em></h2>
+<!-- ══ MONDO 02 — MONO ══ -->
+<section class="sec world" id="mono">
+  <div class="wrap-wide">
+    <div class="world-head">
+      <span class="world-tag rv"><b>02</b> Rinaldi Mono</span>
+      <h2 class="h2 rv d1" data-i18n-html="m_title">La fotografia,<br>senza colore<span style="color:var(--red)">.</span></h2>
+      <p class="lead rv d2" data-i18n="m_lead">Il secondo profilo, dedicato solo agli scatti. Luce, geometria e persone in bianco e nero: lo stesso occhio che poi torna utile quando si tratta di inquadrare uno spot.</p>
+      <div class="lnk-row rv d2">
+        <a class="lnk" href="https://www.instagram.com/rinaldi.mono/" target="_blank" rel="noopener" data-i18n="m_ig">Segui @rinaldi.mono</a>
+      </div>
+    </div>
+
+    <div class="mono-split">
+      <img class="rv" src="assets/ritratto-mono.jpg" alt="Ritratto in bianco e nero" loading="lazy" width="1500" height="2000"/>
+      <div>
+        <p class="lede wide" id="monoLede"></p>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(2.6rem,5vw,4rem)">
+      <div class="rail-head">
+        <h3 class="h3 rv" data-i18n="m_gal_title">L'archivio.</h3>
+        <div class="rail-nav rv">
+          <span style="font-size:.78rem;color:var(--gray);align-self:center;margin-right:.6rem;font-variant-numeric:tabular-nums"><b id="galCur" style="color:#fff;font-weight:600">01</b> / <span id="galTot">19</span></span>
+          <button class="rail-btn" data-rail="gal" data-dir="-1" aria-label="Precedente"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button class="rail-btn" data-rail="gal" data-dir="1" aria-label="Successiva"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="rail rv d1" id="railGal"></div>
+      <div class="rail-bar"><i id="galBar"></i></div>
+      <p class="fine rv" style="margin-top:1rem" data-i18n="m_note">Tocca una foto per aprirla a schermo intero.</p>
+    </div>
   </div>
-  <ol class="timeline" id="timeline"></ol>
 </section>
 
-<!-- ═════ 9 · CONTATTI ═════ -->
-<section class="contact" id="contact" data-theme="dark">
-  <div class="contact-glow" aria-hidden="true"></div>
-  <h2 class="contact-title" data-i18n-html="ct_title">Iniziamo<br>un progetto<em class="dot">.</em></h2>
-  <p class="contact-sub" data-i18n="ct_sub">Hai un'idea, un brand da costruire o un progetto da rendere più forte? Scrivimi, ti rispondo entro un giorno.</p>
-  <a class="contact-mail" href="mailto:rinaldicristian92@gmail.com?subject=Nuovo%20progetto" data-cursor="">rinaldicristian92@gmail.com</a>
-  <div class="contact-row">
-    <a class="btn btn--solid" href="https://wa.me/393500883962" target="_blank" rel="noopener" data-cursor="">WhatsApp</a>
-    <a class="btn btn--ghost" href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener" data-cursor="">Instagram</a>
-    <a class="btn btn--ghost" href="https://www.linkedin.com/in/cristian-rinaldi-514b553a0/" target="_blank" rel="noopener" data-cursor="">LinkedIn</a>
-    <a class="btn btn--ghost" href="https://rinaldicristian92-hash.github.io/linkthreek/" target="_blank" rel="noopener" data-cursor="" data-i18n="ct_links">Tutti i link</a>
+<!-- COMPETENZE -->
+<section class="sec near" id="skills">
+  <div class="wrap">
+    <span class="eyebrow rv" data-i18n="sk_kicker">Competenze</span>
+    <h2 class="h2 rv d1" data-i18n-html="sk_title">Gli strumenti,<br>e come li uso<span style="color:var(--red)">.</span></h2>
+    <div class="bento">
+      <div class="bt w3 rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h9a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M16 10l5-3v10l-5-3z"/></svg></div>
+        <h4 data-i18n="sk1_t">Montaggio e riprese</h4>
+        <p data-i18n="sk1_p">Riprese video anche da drone, montaggio narrativo, motion graphics e titoli. Premiere e CapCut per i formati social.</p>
+      </div>
+      <div class="bt w3 rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 19l7-7-4-4-7 7v4z"/><path d="M5 19h4M16 5l3 3"/></svg></div>
+        <h4 data-i18n="sk2_t">Suite Adobe</h4>
+        <p data-i18n="sk2_p">Photoshop e Illustrator come base quotidiana, impaginazione e file esecutivi per la stampa.</p>
+      </div>
+      <div class="bt w2 rv">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg></div>
+        <h4 data-i18n="sk3_t">Branding</h4>
+        <p data-i18n="sk3_p">Marchi, etichette e sistemi coerenti su ogni supporto.</p>
+      </div>
+      <div class="bt w2 rv d1">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.4"/><path d="M8 6l1.6-2h4.8L16 6"/></svg></div>
+        <h4 data-i18n="sk4_t">Fotografia</h4>
+        <p data-i18n="sk4_p">Scatto e post-produzione, con una lettura in bianco e nero.</p>
+      </div>
+      <div class="bt w2 rv d2">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg></div>
+        <h4 data-i18n="sk5_t">IA generativa</h4>
+        <p data-i18n="sk5_p">Usata dove accorcia i tempi, mai al posto del progetto.</p>
+      </div>
+    </div>
+    <div class="chips rv d2" data-i18n-html="sk_chips"><span class="key">Adobe Photoshop</span><span class="key">Adobe Illustrator</span><span>Graphic design</span><span>Impaginazione</span><span>Branding</span><span>Fotografia</span><span>Montaggio video</span><span>Riprese video</span><span>Motion graphics</span><span>CapCut</span><span>Social media management</span><span>Intelligenza artificiale generativa</span><span>Competenze comunicative</span></div>
   </div>
-  <div class="contact-qr">
-    <img src="assets/qr-linktree.png" alt="QR code verso tutti i link di Rinaldi Visuals" loading="lazy">
-    <span data-i18n="ct_qr">Inquadra per tutti i miei link</span>
-  </div>
-  <p class="contact-place" data-i18n="ct_place">Foggia, Italia. Disponibile anche da remoto.</p>
 </section>
 
-</main>
+<!-- PERCORSO -->
+<section class="sec" id="journey">
+  <div class="wrap">
+    <span class="eyebrow rv" data-i18n="jr_kicker">Percorso</span>
+    <h2 class="h2 rv d1" data-i18n-html="jr_title">Esperienze<br>&amp; formazione<span style="color:var(--red)">.</span></h2>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
 
-<footer class="footer" data-theme="dark">
-  <img src="assets/logo.png" alt="Rinaldi Visuals" class="footer-logo" loading="lazy">
-  <p>© <span id="year">2026</span> Cristian Rinaldi. <span data-i18n="ft_made">Progettato e costruito a Foggia.</span></p>
-  <a href="#top" class="footer-top" data-i18n="ft_top">Torna su</a>
+<!-- METODO -->
+<section class="sec light" id="method">
+  <div class="wrap">
+    <span class="eyebrow rv" style="color:var(--red-deep)" data-i18n="pr_kicker">Metodo</span>
+    <h2 class="h2 rv d1" data-i18n-html="pr_title">Come lavoro<span style="color:var(--red-deep)">.</span></h2>
+    <div class="steps">
+      <div class="step rv"><span class="n">01</span><h4 data-i18n="pr1_t">Ascolto</h4><p data-i18n="pr1_p">Capisco l'attività, il pubblico e dove finirà il lavoro. Ogni progetto parte dalle domande giuste, non dal software.</p></div>
+      <div class="step rv d1"><span class="n">02</span><h4 data-i18n="pr2_t">Costruisco</h4><p data-i18n="pr2_p">Concept, direzioni visive, riprese o impaginato. Ti mostro avanzamenti veri, non promesse.</p></div>
+      <div class="step rv d2"><span class="n">03</span><h4 data-i18n="pr3_t">Consegno</h4><p data-i18n="pr3_p">File pronti all'uso in ogni formato che serve — stampa, social, web — con supporto dopo la consegna.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section class="sec light contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow rv" style="color:var(--red-deep)" data-i18n="ct_kicker">Contatti</span>
+    <h2 class="h2 rv d1" data-i18n-html="ct_title">Iniziamo<br>un progetto<span style="color:var(--red-deep)">.</span></h2>
+    <p class="lead rv d2" data-i18n="ct_sub" style="margin:1.4rem auto 2.4rem;text-align:center">Hai uno spot da girare, un marchio da costruire o un progetto da rendere più forte visivamente? Scrivimi — senza impegno.</p>
+    <div class="rv d2"><a class="mail" href="mailto:rinaldicristian92@gmail.com">rinaldicristian92@gmail.com</a></div>
+    <div class="crow rv d3">
+      <a class="chip hot" href="mailto:rinaldicristian92@gmail.com?subject=Nuovo%20progetto">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4 7l8 6 8-6"/></svg>
+        <span data-i18n="ct_mail">Scrivimi una mail</span>
+      </a>
+      <a class="chip" href="tel:+393500883962">
+        <svg viewBox="0 0 24 24"><path d="M6.5 3h3l1.5 4-2 1.5a12 12 0 006.5 6.5l1.5-2 4 1.5v3a2 2 0 01-2.2 2A17 17 0 014.5 5.2 2 2 0 016.5 3z"/></svg>
+        +39 350 088 3962
+      </a>
+      <a class="chip" href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+        @rinaldi.visuals
+      </a>
+      <a class="chip" href="https://www.instagram.com/rinaldi.mono/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+        @rinaldi.mono
+      </a>
+    </div>
+    <p class="place" data-i18n="ct_place">Biccari · Foggia e provincia — e da remoto</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-in">
+    <nav class="crumb" aria-label="breadcrumb">
+      <img src="assets/logo-mark.png" alt=""/>
+      <span>›</span><a href="#top">Rinaldi</a>
+      <span>›</span><a href="#visuals" data-i18n="nav_visuals">Visuals</a>
+      <span>›</span><a href="#mono" data-i18n="nav_mono">Mono</a>
+    </nav>
+    <div class="acc">
+      <details>
+        <summary><span data-i18n="ft_a1">Cosa faccio</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul data-i18n-html="ft_a1_l">
+          <li><a href="#visuals">Spot video e documentari</a></li>
+          <li><a href="#visuals">Contenuti e piani editoriali social</a></li>
+          <li><a href="#visuals">Editoria, poster e file per la stampa</a></li>
+          <li><a href="#visuals">Loghi, etichette e identità visive</a></li>
+          <li><a href="#mono">Fotografia in bianco e nero</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span data-i18n="ft_a2">Il sito</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul data-i18n-html="ft_a2_l">
+          <li><a href="#about">Chi sono</a></li>
+          <li><a href="#skills">Competenze</a></li>
+          <li><a href="#journey">Percorso</a></li>
+          <li><a href="#method">Metodo</a></li>
+          <li><a href="assets/cv-cristian-rinaldi.png" download="CV_Cristian_Rinaldi.png">Scarica il CV</a></li>
+        </ul>
+      </details>
+      <details>
+        <summary><span data-i18n="ft_a3">Dove trovarmi</span><svg class="cv" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <ul data-i18n-html="ft_a3_l">
+          <li><a href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener">Instagram · @rinaldi.visuals</a></li>
+          <li><a href="https://www.instagram.com/rinaldi.mono/" target="_blank" rel="noopener">Instagram · @rinaldi.mono</a></li>
+          <li><a href="https://www.linkedin.com/in/cristian-rinaldi-514b553a0/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="mailto:rinaldicristian92@gmail.com">rinaldicristian92@gmail.com</a></li>
+          <li><a href="tel:+393500883962">+39 350 088 3962</a></li>
+        </ul>
+      </details>
+    </div>
+    <div class="foot-note">
+      <p data-i18n="ft_n1">Rinaldi Visuals è il nome con cui lavoro come graphic designer e video editor freelance. Rinaldi Mono è il profilo dedicato alla fotografia in bianco e nero.</p>
+      <p data-i18n="ft_n2">I progetti mostrati in questa pagina sono stati realizzati per clienti, enti e istituti; i marchi citati appartengono ai rispettivi proprietari. Alcuni lavori sono nati in ambito scolastico o accademico.</p>
+    </div>
+    <div class="foot-bar">
+      <b><img src="assets/logo-mark.png" alt=""/>Rinaldi · Visuals</b>
+      <span>© 2026 Cristian Rinaldi. <span data-i18n="ft_rights">Tutti i diritti riservati.</span></span>
+      <span data-i18n="ft_made">Graphic Design · Video · Fotografia</span>
+    </div>
+  </div>
 </footer>
 
-<!-- ═════ AVATAR (firma del sito) ═════ -->
-<button class="avatar" id="avatar" type="button" aria-label="Contattami">
-  <span class="avatar-bubble" id="avatarBubble" aria-live="polite"></span>
-  <span class="avatar-face" id="avatarFace">
-    <img src="assets/avatar-neutro.jpg" alt="" data-mood="neutro" class="on">
-    <img src="assets/soddisfatto.jpg" alt="" data-mood="soddisfatto" loading="lazy">
-    <img src="assets/sgranato.jpg" alt="" data-mood="sgranato" loading="lazy">
-    <img src="assets/scettico.png" alt="" data-mood="scettico" loading="lazy">
-    <img src="assets/stanco.jpg" alt="" data-mood="stanco" loading="lazy">
-    <img src="assets/serio.jpg" alt="" data-mood="serio" loading="lazy">
-    <img src="assets/impassibile.jpg" alt="" data-mood="impassibile" loading="lazy">
-  </span>
+<!-- CTA FLOTTANTE -->
+<div class="dock" id="dock">
+  <span data-i18n="dock_txt">Un progetto in mente? Parliamone.</span>
+  <a href="#contact" aria-label="Vai ai contatti"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  <button class="x" id="dockX" aria-label="Chiudi">✕</button>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Immagine">
+  <button class="lb-x" id="lbX" aria-label="Chiudi">✕</button>
+  <img alt="" id="lbImg"/>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<!-- TOP -->
+<button class="top" id="topBtn" aria-label="Torna su">
+  <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
 </button>
+<script>
+(() => {
+'use strict';
+const $  = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const vh = () => Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0) || 800;
 
-<!-- ═════ CASE STUDY (overlay) ═════ -->
-<div class="case" id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" aria-hidden="true">
-  <div class="case-scroll" id="caseScroll" data-lenis-prevent>
-    <button class="case-close round" id="caseClose" type="button" aria-label="Chiudi">&#10005;</button>
-    <header class="case-head">
-      <p class="case-cat" id="caseCat"></p>
-      <h2 class="case-title" id="caseTitle"></h2>
-      <dl class="case-meta" id="caseMeta"></dl>
-    </header>
-    <div class="case-body" id="caseBody"></div>
-    <div class="case-gallery" id="caseGallery"></div>
-    <div class="case-foot">
-      <button class="btn btn--ghost" id="caseNext" type="button"></button>
-    </div>
-  </div>
-</div>
+/* ══════════ TIMELINE (dati condivisi fra le lingue) ══════════ */
+const TL = ['j1','j2','j3','j4','j5','j6','j7','j8','j9','j10','j11','j12','j13','j14','j15','j16','j17'];
 
-<!-- ═════ LIGHTBOX FOTO ═════ -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Foto" aria-hidden="true">
-  <button class="round lb-close" id="lbClose" type="button" aria-label="Chiudi">&#10005;</button>
-  <button class="round lb-prev" id="lbPrev" type="button" aria-label="Indietro">&#8592;</button>
-  <img id="lbImg" alt="">
-  <button class="round lb-next" id="lbNext" type="button" aria-label="Avanti">&#8594;</button>
-  <span class="lb-count" id="lbCount"></span>
-</div>
+/* ══════════ I18N ══════════ */
+const I18N = {
+it: {
+  nav_home:'Home', nav_visuals:'Visuals', nav_mono:'Mono', nav_skills:'Competenze',
+  nav_journey:'Percorso', nav_contact:'Contatti',
+  pill_visuals:'Visuals', pill_mono:'Mono', pill_cta:'Scrivimi',
 
-<script src="vendor/lenis.min.js" defer></script>
-<script src="main.js" defer></script>
+  hero_eyebrow:'Rinaldi Visuals',
+  hero_h1:'Design e video.<span class="sh">Dalla stessa testa.</span>',
+  hero_sub:'Graphic designer e video editor freelance. Spot, contenuti social, identità visive e fotografia per aziende e attività locali.',
+  hero_cta1:'Guarda i lavori', hero_cta2:'Parliamone',
+
+  statement:'Un progetto funziona quando *chi guarda capisce prima di leggere.*',
+  mono_lede:'Tolgo il colore, così resta solo *quello che conta.*',
+
+  ab_kicker:'Chi sono',
+  ab_title:'Un solo riferimento<br><span class="soft">per grafica e video.</span>',
+  ab_p1:'Lavoro come <strong>graphic designer e video editor freelance</strong> con il nome Rinaldi Visuals. Realizzo spot video, contenuti social, grafiche e identità visive per aziende e attività locali — dal concept al file pronto per la messa in onda o per la stampa.',
+  ab_p2:"Diplomato in Grafica e Comunicazione e iscritto all'Accademia di Belle Arti di Foggia. Patente B e auto propria: lavoro in presenza a Foggia e provincia e da remoto per tutto il resto.",
+  fc1_l:'Base', fc1_v:'Biccari (FG), Puglia',
+  fc2_l:'Esperienza', fc2_v:'3 anni · dal 2023',
+  fc3_l:'Lingue', fc3_v:'Italiano · Inglese',
+  fc4_l:'Patenti', fc4_v:'A1 · AM · B',
+  fc5_l:'Disponibilità', fc5_v:'In presenza e da remoto',
+  fc6_l:'Nato il', fc6_v:'12 / 11 / 2007',
+  ab_cv:'Scarica il CV', ab_journey:'Vedi il percorso',
+
+  v_title:'Grafica, video,<br>identità<span style="color:var(--red)">.</span>',
+  v_lead:'Il lato che progetta e monta: spot pubblicitari e documentari, piani editoriali social, impaginati per la stampa e marchi costruiti da zero. Un linguaggio solo, su ogni formato.',
+  v_ig:'Segui @rinaldi.visuals',
+  v_srv_title:'Cosa faccio, nel concreto.',
+  v_s1_t:'Video & motion',
+  v_s1_p:'Spot pubblicitari e documentari: riprese anche da drone, montaggio, titoli tipografici, voce narrante e color. Dallo storyboard al file finito.',
+  v_s1_tags:'<span>Riprese</span><span>Montaggio</span><span>Motion graphics</span><span>CapCut</span>',
+  v_s2_t:'Contenuti social',
+  v_s2_p:'Piani editoriali e produzione continuativa per GAM Ristorazione, MyPetLab e Maya Style: direzione visiva, format ricorrenti, coerenza nel tempo.',
+  v_s2_tags:'<span>Piano editoriale</span><span>Direzione visiva</span><span>Reel</span>',
+  v_s3_t:'Editoria & stampa',
+  v_s3_p:'Mappe turistiche illustrate, riviste, poster e manifesti. Gerarchia tipografica, griglie e file esecutivi pronti per la tipografia.',
+  v_s3_tags:'<span>Impaginazione</span><span>Cartografia</span><span>Esecutivi</span>',
+  v_s4_t:'Branding',
+  v_s4_p:'Loghi, etichette e sistemi di identità per aziende agroalimentari dei Monti Dauni, più i siti web che li mettono online.',
+  v_s4_tags:'<span>Logo</span><span>Etichette</span><span>Siti web</span>',
+  v_wk_title:'Lavori selezionati.',
+  w1_k:'Campagna', w1_t:'ADMO Puglia', w1_p:'Con Gianmarco Saurino, nella comunicazione ufficiale.',
+  w2_k:'Editoriale', w2_t:'Copertina', w2_p:'Impaginato e copertina per un volume.',
+  w3_k:'Poster', w3_t:'Giornata della Memoria', w3_p:'Manifesto per la ricorrenza del 27 gennaio.',
+  w4_k:'Poster', w4_t:'Manifesto Off-Road', w4_p:'Manifesto per un evento motoristico.',
+  w5_k:'Poster', w5_t:'Fashion', w5_p:'Studio di layout fra tipografia e immagine.',
+  w6_k:'Stampa', w6_t:'Menù evento', w6_p:'Menù coordinato per la ristorazione.',
+  w7_k:'Stampa', w7_t:'Inviti', w7_p:'Set di inviti con finiture coordinate.',
+  st1_p:'Freelance dal', st1_c:'come Rinaldi Visuals',
+  st2_p:'Circa', st2_u:'anni', st2_c:'di lavoro sul campo',
+  st3_p:'Maturità, seconda prova', st3_c:'Grafica · diploma 82/100',
+  st4_p:'Mappe della collana', st4_c:'Borghi in Piazza, progetto PNRR',
+
+  m_title:'La fotografia,<br>senza colore<span style="color:var(--red)">.</span>',
+  m_lead:'Il secondo profilo, dedicato solo agli scatti. Luce, geometria e persone in bianco e nero: lo stesso occhio che poi torna utile quando si tratta di inquadrare uno spot.',
+  m_ig:'Segui @rinaldi.mono',
+  m_gal_title:"L'archivio.",
+  m_note:'Tocca una foto per aprirla a schermo intero.',
+
+  sk_kicker:'Competenze',
+  sk_title:'Gli strumenti,<br>e come li uso<span style="color:var(--red)">.</span>',
+  sk1_t:'Montaggio e riprese', sk1_p:'Riprese video anche da drone, montaggio narrativo, motion graphics e titoli. Premiere e CapCut per i formati social.',
+  sk2_t:'Suite Adobe', sk2_p:'Photoshop e Illustrator come base quotidiana, impaginazione e file esecutivi per la stampa.',
+  sk3_t:'Branding', sk3_p:'Marchi, etichette e sistemi coerenti su ogni supporto.',
+  sk4_t:'Fotografia', sk4_p:'Scatto e post-produzione, con una lettura in bianco e nero.',
+  sk5_t:'IA generativa', sk5_p:'Usata dove accorcia i tempi, mai al posto del progetto.',
+  sk_chips:'<span class="key">Adobe Photoshop</span><span class="key">Adobe Illustrator</span><span>Graphic design</span><span>Impaginazione</span><span>Branding</span><span>Fotografia</span><span>Montaggio video</span><span>Riprese video</span><span>Motion graphics</span><span>CapCut</span><span>Social media management</span><span>Intelligenza artificiale generativa</span><span>Competenze comunicative</span>',
+
+  jr_kicker:'Percorso', jr_title:'Esperienze<br>&amp; formazione<span style="color:var(--red)">.</span>',
+  j1_y:'2026 — oggi', j1_t:'Accademia di Belle Arti di Foggia', j1_g:'Formazione',
+  j1_p:"Progettazione Artistica per l'Impresa, indirizzo Graphic Design. Diploma Accademico di I Livello (DAPL06), 1° anno.",
+  j2_y:'2023 — oggi', j2_t:'Graphic Designer & Video Editor freelance — Rinaldi Visuals', j2_g:'Freelance',
+  j2_p:'Spot video, contenuti social, grafiche e identità visive per aziende e attività locali, a Foggia e provincia.',
+  j3_y:'2026', j3_t:'Spot documentario — GAM Ristorazione, Lucera', j3_g:'Video',
+  j3_p:'Inaugurazione del nuovo centro cottura: riprese anche da drone, titoli tipografici e voce narrante.',
+  j4_y:'2026', j4_t:'Spot pubblicitario — La Locanda dei Sapori, Biccari', j4_g:'Video',
+  j4_p:"Spot per l'attività: ripresa, montaggio e grafiche.",
+  j5_y:'2026', j5_t:'Social Media — MyPetLab', j5_g:'Social',
+  j5_p:"Contenuti Instagram per l'app dedicata alla cura degli animali domestici.",
+  j6_y:'2026', j6_t:'Social Media — GAM Ristorazione', j6_g:'Social',
+  j6_p:'Piano editoriale e produzione contenuti per il brand.',
+  j7_y:'2026', j7_t:'Social Media — Maya Style', j7_g:'Social',
+  j7_p:'Contenuti Instagram per la toelettatura di Foggia.',
+  j8_y:'2026', j8_t:'Borghi in Piazza — Collana cartografica PNRR', j8_g:'Editoria & Stampa',
+  j8_p:'Design system e impaginazione di 3 mappe pieghevoli coordinate (Riace · Stilo · Pazzano): cartografia illustrata, indice POI, itinerari narrati, esecutivi di stampa.',
+  j9_y:'2026', j9_t:'Borghi in Piazza — Guida digitale bilingue', j9_g:'Digitale',
+  j9_p:'Versione web della collana: itinerari, indice tematico dei luoghi, feste, mappe scaricabili in PDF. Interfaccia IT/EN coerente con la collana.',
+  j10_y:'2026', j10_t:'Mostra — Fondazione dei Monti Uniti di Foggia', j10_g:'Mostra',
+  j10_p:'Opere selezionate ed esposte al pubblico nella collettiva del 27 gennaio.',
+  j11_y:'2026', j11_t:'Loghi ed etichette — Monti Dauni', j11_g:'Branding',
+  j11_p:'Marchi ed etichette per aziende agroalimentari del territorio, più i siti web aziendali.',
+  j12_y:'2026', j12_t:'Logo design — Refingo', j12_g:'Branding',
+  j12_p:"Progettazione dell'identità visiva e realizzazione del logo per l'azienda Refingo.",
+  j13_y:'2026', j13_t:'Logo — fuoriQuota', j13_g:'Branding',
+  j13_p:'Realizzazione del logo per fuoriQuota.',
+  j14_y:'2025 — 2026', j14_t:'Realizzazione webapp foggiApp', j14_g:'Stage',
+  j14_p:"Sviluppo della web app foggiApp per la promozione della città di Foggia, nell'ambito del progetto Grani Digitali.",
+  j15_y:'2025', j15_t:'Capitanale Foggia — Layout & Poster', j15_g:'Editoriale',
+  j15_p:'Impaginazione della rivista e poster per l’800° anniversario del «Cantico delle Creature».',
+  j16_y:'2024', j16_t:'ADMO Puglia — Poster Design', j16_g:'Campagna',
+  j16_p:'Campagna di sensibilizzazione con Gianmarco Saurino, pubblicata nella comunicazione ufficiale.',
+  j17_y:'2021 — 2026', j17_t:'I.I.S.S. Luigi Einaudi, Foggia', j17_g:'Formazione',
+  j17_p:'Diploma tecnico in Grafica e Comunicazione. Voto 82/100, con 20/20 nella seconda prova di Grafica.',
+
+  pr_kicker:'Metodo', pr_title:'Come lavoro<span style="color:var(--red-deep)">.</span>',
+  pr1_t:'Ascolto', pr1_p:"Capisco l'attività, il pubblico e dove finirà il lavoro. Ogni progetto parte dalle domande giuste, non dal software.",
+  pr2_t:'Costruisco', pr2_p:'Concept, direzioni visive, riprese o impaginato. Ti mostro avanzamenti veri, non promesse.',
+  pr3_t:'Consegno', pr3_p:'File pronti all\'uso in ogni formato che serve — stampa, social, web — con supporto dopo la consegna.',
+
+  ct_kicker:'Contatti', ct_title:'Iniziamo<br>un progetto<span style="color:var(--red-deep)">.</span>',
+  ct_sub:'Hai uno spot da girare, un marchio da costruire o un progetto da rendere più forte visivamente? Scrivimi — senza impegno.',
+  ct_mail:'Scrivimi una mail',
+  ct_place:'Biccari · Foggia e provincia — e da remoto',
+
+  ft_a1:'Cosa faccio',
+  ft_a1_l:'<li><a href="#visuals">Spot video e documentari</a></li><li><a href="#visuals">Contenuti e piani editoriali social</a></li><li><a href="#visuals">Editoria, poster e file per la stampa</a></li><li><a href="#visuals">Loghi, etichette e identità visive</a></li><li><a href="#mono">Fotografia in bianco e nero</a></li>',
+  ft_a2:'Il sito',
+  ft_a2_l:'<li><a href="#about">Chi sono</a></li><li><a href="#skills">Competenze</a></li><li><a href="#journey">Percorso</a></li><li><a href="#method">Metodo</a></li><li><a href="assets/cv-cristian-rinaldi.png" download="CV_Cristian_Rinaldi.png">Scarica il CV</a></li>',
+  ft_a3:'Dove trovarmi',
+  ft_a3_l:'<li><a href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener">Instagram · @rinaldi.visuals</a></li><li><a href="https://www.instagram.com/rinaldi.mono/" target="_blank" rel="noopener">Instagram · @rinaldi.mono</a></li><li><a href="https://www.linkedin.com/in/cristian-rinaldi-514b553a0/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:rinaldicristian92@gmail.com">rinaldicristian92@gmail.com</a></li><li><a href="tel:+393500883962">+39 350 088 3962</a></li>',
+  ft_n1:'Rinaldi Visuals è il nome con cui lavoro come graphic designer e video editor freelance. Rinaldi Mono è il profilo dedicato alla fotografia in bianco e nero.',
+  ft_n2:'I progetti mostrati in questa pagina sono stati realizzati per clienti, enti e istituti; i marchi citati appartengono ai rispettivi proprietari. Alcuni lavori sono nati in ambito scolastico o accademico.',
+  ft_rights:'Tutti i diritti riservati.', ft_made:'Graphic Design · Video · Fotografia',
+  dock_txt:'Un progetto in mente? Parliamone.',
+  gal_alt:'Fotografia'
+},
+en: {
+  nav_home:'Home', nav_visuals:'Visuals', nav_mono:'Mono', nav_skills:'Skills',
+  nav_journey:'Journey', nav_contact:'Contact',
+  pill_visuals:'Visuals', pill_mono:'Mono', pill_cta:'Get in touch',
+
+  hero_eyebrow:'Rinaldi Visuals',
+  hero_h1:'Design and video.<span class="sh">From the same head.</span>',
+  hero_sub:'Freelance graphic designer and video editor. Ads, social content, visual identities and photography for local businesses.',
+  hero_cta1:'See the work', hero_cta2:"Let's talk",
+
+  statement:'A project works when *the viewer understands before reading.*',
+  mono_lede:'Take the colour away and only *what matters* is left.',
+
+  ab_kicker:'About me',
+  ab_title:'One person<br><span class="soft">for design and video.</span>',
+  ab_p1:'I work as a <strong>freelance graphic designer and video editor</strong> under the name Rinaldi Visuals. I make video ads, social content, graphics and visual identities for local businesses — from the concept to the file that is ready to air or to print.',
+  ab_p2:'Qualified in Graphics and Communication and enrolled at the Accademia di Belle Arti in Foggia. Full driving licence and my own car: I work on site across Foggia and its province, and remotely for everything else.',
+  fc1_l:'Based in', fc1_v:'Biccari (FG), Puglia',
+  fc2_l:'Experience', fc2_v:'3 years · since 2023',
+  fc3_l:'Languages', fc3_v:'Italian · English',
+  fc4_l:'Licences', fc4_v:'A1 · AM · B',
+  fc5_l:'Availability', fc5_v:'On site and remote',
+  fc6_l:'Born on', fc6_v:'12 / 11 / 2007',
+  ab_cv:'Download the CV', ab_journey:'See the journey',
+
+  v_title:'Graphics, video,<br>identity<span style="color:var(--red)">.</span>',
+  v_lead:'The side that designs and edits: commercials and documentaries, social editorial plans, print layouts and brands built from scratch. One language, every format.',
+  v_ig:'Follow @rinaldi.visuals',
+  v_srv_title:'What I actually do.',
+  v_s1_t:'Video & motion',
+  v_s1_p:'Commercials and documentaries: filming (drone included), editing, typographic titles, voice-over and colour. From storyboard to finished file.',
+  v_s1_tags:'<span>Filming</span><span>Editing</span><span>Motion graphics</span><span>CapCut</span>',
+  v_s2_t:'Social content',
+  v_s2_p:'Editorial plans and ongoing production for GAM Ristorazione, MyPetLab and Maya Style: visual direction, recurring formats, consistency over time.',
+  v_s2_tags:'<span>Editorial plan</span><span>Visual direction</span><span>Reels</span>',
+  v_s3_t:'Editorial & print',
+  v_s3_p:'Illustrated tourist maps, magazines, posters and billboards. Typographic hierarchy, grids and print-ready artwork.',
+  v_s3_tags:'<span>Layout</span><span>Cartography</span><span>Print-ready</span>',
+  v_s4_t:'Branding',
+  v_s4_p:'Logos, labels and identity systems for food producers in the Monti Dauni, plus the websites that put them online.',
+  v_s4_tags:'<span>Logo</span><span>Labels</span><span>Websites</span>',
+  v_wk_title:'Selected work.',
+  w1_k:'Campaign', w1_t:'ADMO Puglia', w1_p:'With Gianmarco Saurino, in the official communication.',
+  w2_k:'Editorial', w2_t:'Book cover', w2_p:'Layout and cover for a volume.',
+  w3_k:'Poster', w3_t:'Holocaust Memorial Day', w3_p:'Poster for the January 27th remembrance.',
+  w4_k:'Poster', w4_t:'Off-Road poster', w4_p:'Poster for a motorsport event.',
+  w5_k:'Poster', w5_t:'Fashion', w5_p:'A layout study between type and image.',
+  w6_k:'Print', w6_t:'Event menu', w6_p:'Coordinated menu for hospitality.',
+  w7_k:'Print', w7_t:'Invitations', w7_p:'Invitation set with coordinated finishes.',
+  st1_p:'Freelance since', st1_c:'as Rinaldi Visuals',
+  st2_p:'About', st2_u:'years', st2_c:'of work in the field',
+  st3_p:'Final exam, graphics paper', st3_c:'Graphics · diploma 82/100',
+  st4_p:'Maps in the collection', st4_c:'Borghi in Piazza, PNRR project',
+
+  m_title:'Photography,<br>without colour<span style="color:var(--red)">.</span>',
+  m_lead:'The second profile, for the photographs alone. Light, geometry and people in black and white: the same eye that comes in handy when it is time to frame a commercial.',
+  m_ig:'Follow @rinaldi.mono',
+  m_gal_title:'The archive.',
+  m_note:'Tap a photo to open it full screen.',
+
+  sk_kicker:'Skills',
+  sk_title:'The tools,<br>and how I use them<span style="color:var(--red)">.</span>',
+  sk1_t:'Editing and filming', sk1_p:'Filming (drone included), narrative editing, motion graphics and titles. Premiere and CapCut for social formats.',
+  sk2_t:'Adobe suite', sk2_p:'Photoshop and Illustrator as the daily base, layout and print-ready artwork.',
+  sk3_t:'Branding', sk3_p:'Marks, labels and systems that hold up on every surface.',
+  sk4_t:'Photography', sk4_p:'Shooting and post-production, read in black and white.',
+  sk5_t:'Generative AI', sk5_p:'Used where it saves time, never in place of the design.',
+  sk_chips:'<span class="key">Adobe Photoshop</span><span class="key">Adobe Illustrator</span><span>Graphic design</span><span>Layout</span><span>Branding</span><span>Photography</span><span>Video editing</span><span>Filming</span><span>Motion graphics</span><span>CapCut</span><span>Social media management</span><span>Generative AI</span><span>Communication skills</span>',
+
+  jr_kicker:'Journey', jr_title:'Experience<br>&amp; education<span style="color:var(--red)">.</span>',
+  j1_y:'2026 — now', j1_t:'Accademia di Belle Arti di Foggia', j1_g:'Education',
+  j1_p:'Artistic Design for Business, Graphic Design track. Level I Academic Diploma (DAPL06), 1st year.',
+  j2_y:'2023 — now', j2_t:'Freelance Graphic Designer & Video Editor — Rinaldi Visuals', j2_g:'Freelance',
+  j2_p:'Video ads, social content, graphics and visual identities for local businesses across Foggia and its province.',
+  j3_y:'2026', j3_t:'Documentary ad — GAM Ristorazione, Lucera', j3_g:'Video',
+  j3_p:'Opening of the new cooking centre: filming (drone included), typographic titles and voice-over.',
+  j4_y:'2026', j4_t:'Commercial — La Locanda dei Sapori, Biccari', j4_g:'Video',
+  j4_p:'Advertising spot for the restaurant: filming, editing and graphics.',
+  j5_y:'2026', j5_t:'Social Media — MyPetLab', j5_g:'Social',
+  j5_p:'Instagram content for the pet-care app.',
+  j6_y:'2026', j6_t:'Social Media — GAM Ristorazione', j6_g:'Social',
+  j6_p:'Editorial plan and content production for the brand.',
+  j7_y:'2026', j7_t:'Social Media — Maya Style', j7_g:'Social',
+  j7_p:'Instagram content for the pet grooming salon in Foggia.',
+  j8_y:'2026', j8_t:'Borghi in Piazza — PNRR map collection', j8_g:'Editorial & Print',
+  j8_p:'Design system and layout for 3 coordinated folding maps (Riace · Stilo · Pazzano): illustrated cartography, POI index, narrated itineraries, print-ready artwork.',
+  j9_y:'2026', j9_t:'Borghi in Piazza — Bilingual digital guide', j9_g:'Digital',
+  j9_p:'Web version of the collection: itineraries, thematic index of places, festivals, downloadable PDF maps. IT/EN interface matching the collection.',
+  j10_y:'2026', j10_t:'Exhibition — Fondazione dei Monti Uniti di Foggia', j10_g:'Exhibition',
+  j10_p:'Selected works publicly exhibited in the group show on January 27th.',
+  j11_y:'2026', j11_t:'Logos and labels — Monti Dauni', j11_g:'Branding',
+  j11_p:'Marks and labels for local food producers, plus their company websites.',
+  j12_y:'2026', j12_t:'Logo design — Refingo', j12_g:'Branding',
+  j12_p:'Visual identity design and logo creation for the company Refingo.',
+  j13_y:'2026', j13_t:'Logo — fuoriQuota', j13_g:'Branding',
+  j13_p:'Logo creation for fuoriQuota.',
+  j14_y:'2025 — 2026', j14_t:'Development of the foggiApp web app', j14_g:'Internship',
+  j14_p:'Development of the foggiApp web app promoting the city of Foggia, as part of the Grani Digitali project.',
+  j15_y:'2025', j15_t:'Capitanale Foggia — Layout & Poster', j15_g:'Editorial',
+  j15_p:'Magazine layout and poster for the 800th anniversary of the "Canticle of the Creatures".',
+  j16_y:'2024', j16_t:'ADMO Puglia — Poster Design', j16_g:'Campaign',
+  j16_p:'Awareness campaign with Gianmarco Saurino, published in the official communication.',
+  j17_y:'2021 — 2026', j17_t:'I.I.S.S. Luigi Einaudi, Foggia', j17_g:'Education',
+  j17_p:'Technical diploma in Graphics and Communication. Final mark 82/100, with 20/20 in the graphics paper.',
+
+  pr_kicker:'Method', pr_title:'How I work<span style="color:var(--red-deep)">.</span>',
+  pr1_t:'Listening', pr1_p:'I get to know the business, the audience and where the work will end up. Every project starts with the right questions, not with the software.',
+  pr2_t:'Building', pr2_p:'Concepts, visual directions, filming or layout. I show you real progress, not promises.',
+  pr3_t:'Delivery', pr3_p:'Ready-to-use files in every format you need — print, social, web — with support after delivery.',
+
+  ct_kicker:'Contact', ct_title:"Let's start<br>a project<span style=\"color:var(--red-deep)\">.</span>",
+  ct_sub:'Got an ad to shoot, a brand to build or a project that needs a stronger visual voice? Write to me — no strings attached.',
+  ct_mail:'Send me an email',
+  ct_place:'Biccari · Foggia and province — and remote',
+
+  ft_a1:'What I do',
+  ft_a1_l:'<li><a href="#visuals">Video ads and documentaries</a></li><li><a href="#visuals">Social content and editorial plans</a></li><li><a href="#visuals">Editorial, posters and print-ready files</a></li><li><a href="#visuals">Logos, labels and visual identities</a></li><li><a href="#mono">Black and white photography</a></li>',
+  ft_a2:'This site',
+  ft_a2_l:'<li><a href="#about">About me</a></li><li><a href="#skills">Skills</a></li><li><a href="#journey">Journey</a></li><li><a href="#method">Method</a></li><li><a href="assets/cv-cristian-rinaldi.png" download="CV_Cristian_Rinaldi.png">Download the CV</a></li>',
+  ft_a3:'Where to find me',
+  ft_a3_l:'<li><a href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener">Instagram · @rinaldi.visuals</a></li><li><a href="https://www.instagram.com/rinaldi.mono/" target="_blank" rel="noopener">Instagram · @rinaldi.mono</a></li><li><a href="https://www.linkedin.com/in/cristian-rinaldi-514b553a0/" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="mailto:rinaldicristian92@gmail.com">rinaldicristian92@gmail.com</a></li><li><a href="tel:+393500883962">+39 350 088 3962</a></li>',
+  ft_n1:'Rinaldi Visuals is the name I work under as a freelance graphic designer and video editor. Rinaldi Mono is the profile dedicated to black and white photography.',
+  ft_n2:'The projects shown on this page were produced for clients, institutions and schools; the brands mentioned belong to their respective owners. Some of the work started in a school or academic context.',
+  ft_rights:'All rights reserved.', ft_made:'Graphic Design · Video · Photography',
+  dock_txt:'Got a project in mind?',
+  gal_alt:'Photograph'
+}};
+
+let lang = localStorage.getItem('rv-lang') || 'it';
+let stWords = [], monoWords = [];
+
+/* ══════════ parole che si illuminano ══════════ */
+function buildWords(el, raw){
+  el.innerHTML = '';
+  let accent = false;
+  raw.split(/\s+/).forEach(tok => {
+    let word = tok;
+    if (word.startsWith('*')){ accent = true; word = word.slice(1); }
+    const end = word.endsWith('*');
+    if (end) word = word.slice(0,-1);
+    const s = document.createElement('span');
+    s.className = 'w' + (accent ? ' accent' : '');
+    s.textContent = word;
+    el.appendChild(s);
+    el.appendChild(document.createTextNode(' '));
+    if (end) accent = false;
+  });
+  return [...el.querySelectorAll('.w')];
+}
+
+/* ══════════ timeline ══════════ */
+function buildTimeline(){
+  const d = I18N[lang], tl = $('#tl');
+  tl.innerHTML = '';
+  TL.forEach((k, i) => {
+    const row = document.createElement('div');
+    row.className = 'rv tl-row';
+    row.innerHTML =
+      '<span class="tl-y"></span><div class="tl-b"><h4></h4><p></p></div><span class="tl-t"></span>';
+    row.querySelector('.tl-y').textContent = d[k+'_y'];
+    row.querySelector('h4').textContent    = d[k+'_t'];
+    row.querySelector('p').textContent     = d[k+'_p'];
+    row.querySelector('.tl-t').textContent = d[k+'_g'];
+    tl.appendChild(row);
+    if (ioReady) io.observe(row); else row.classList.add('in');
+  });
+}
+
+/* ══════════ galleria mono ══════════ */
+const PHOTOS = 19;
+function buildGallery(){
+  const rail = $('#railGal'), d = I18N[lang];
+  rail.innerHTML = '';
+  for (let i = 1; i <= PHOTOS; i++){
+    const n = String(i).padStart(2,'0');
+    const f = document.createElement('figure');
+    f.className = 'fcard';
+    f.dataset.full = `assets/photo-${n}.jpg`;
+    f.innerHTML = `<span class="n">${n}</span><img src="assets/photo-${n}.jpg" alt="${d.gal_alt} ${n} — Cristian Rinaldi" loading="lazy" draggable="false"/>`;
+    rail.appendChild(f);
+  }
+  $('#galTot').textContent = String(PHOTOS);
+}
+
+/* ══════════ applica lingua ══════════ */
+function applyLang(){
+  document.documentElement.lang = lang;
+  const d = I18N[lang];
+  $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (d[k] != null) el.textContent = d[k]; });
+  $$('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (d[k] != null) el.innerHTML = d[k]; });
+  $('#langIt').classList.toggle('active', lang === 'it');
+  $('#langEn').classList.toggle('active', lang === 'en');
+  $('#langIt').setAttribute('aria-pressed', lang === 'it');
+  $('#langEn').setAttribute('aria-pressed', lang === 'en');
+  stWords   = buildWords($('#statement'), d.statement);
+  monoWords = buildWords($('#monoLede'),  d.mono_lede);
+  buildTimeline();
+  buildGallery();
+  bindCards();
+  onScroll();
+}
+$('#langIt').addEventListener('click', () => { lang='it'; localStorage.setItem('rv-lang','it'); applyLang(); });
+$('#langEn').addEventListener('click', () => { lang='en'; localStorage.setItem('rv-lang','en'); applyLang(); });
+
+/* ══════════ loader ══════════ */
+addEventListener('load', () => setTimeout(() => $('#loader').classList.add('done'), reduced ? 0 : 750));
+setTimeout(() => $('#loader').classList.add('done'), 2600);
+
+/* ══════════ drawer ══════════ */
+const burger = $('#burger'), drawer = $('#drawer');
+function toggleDrawer(force){
+  const open = force != null ? force : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+}
+burger.addEventListener('click', () => toggleDrawer());
+$$('#drawer a').forEach(a => a.addEventListener('click', () => toggleDrawer(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) toggleDrawer(false); });
+
+/* ══════════ reveal ══════════ */
+let ioReady = false, ioFired = false;
+const io = new IntersectionObserver(es => {
+  ioFired = true;
+  es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.1, rootMargin:'0px 0px -5% 0px'});
+ioReady = true;
+$$('.rv').forEach(el => io.observe(el));
+
+setTimeout(() => {
+  if (ioFired) return;
+  io.disconnect();
+  const h = vh();
+  const sweep = () => $$('.rv:not(.in)').forEach(el => {
+    const r = el.getBoundingClientRect();
+    if (r.top < vh()*.95 && r.bottom > 0) el.classList.add('in');
+  });
+  addEventListener('scroll', sweep, {passive:true});
+  sweep();
+}, 1400);
+
+/* ══════════ rails ══════════ */
+const RAILS = { srv:'#railSrv', wk:'#railWk', gal:'#railGal' };
+function railStep(rail){
+  const first = rail.firstElementChild;
+  if (!first) return 320;
+  const gap = parseFloat(getComputedStyle(rail).gap) || 14;
+  return first.offsetWidth + gap;
+}
+function railUpdate(key){
+  const rail = $(RAILS[key]);
+  if (!rail) return;
+  const max = rail.scrollWidth - rail.clientWidth;
+  $$(`[data-rail="${key}"]`).forEach(b => {
+    const dir = +b.dataset.dir;
+    b.disabled = dir < 0 ? rail.scrollLeft <= 4 : rail.scrollLeft >= max - 4;
+  });
+  if (key === 'gal'){
+    const p = max > 0 ? rail.scrollLeft / max : 0;
+    $('#galBar').style.width = (p*100) + '%';
+    const idx = Math.min(PHOTOS, Math.max(1, Math.round(p*(PHOTOS-1)) + 1));
+    $('#galCur').textContent = String(idx).padStart(2,'0');
+  }
+}
+$$('.rail-btn').forEach(b => b.addEventListener('click', () => {
+  const rail = $(RAILS[b.dataset.rail]);
+  rail.scrollBy({ left: railStep(rail) * +b.dataset.dir, behavior: reduced ? 'auto' : 'smooth' });
+}));
+Object.keys(RAILS).forEach(key => {
+  const rail = $(RAILS[key]);
+  rail.addEventListener('scroll', () => railUpdate(key), {passive:true});
+  /* trascinamento col mouse */
+  let drag = false, moved = false, x0 = 0, l0 = 0;
+  rail.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    drag = true; moved = false; x0 = e.clientX; l0 = rail.scrollLeft;
+    rail.classList.add('dragging');
+  });
+  addEventListener('pointermove', e => {
+    if (!drag) return;
+    const dx = e.clientX - x0;
+    if (Math.abs(dx) > 6) moved = true;
+    rail.scrollLeft = l0 - dx;
+  });
+  addEventListener('pointerup', () => {
+    if (!drag) return;
+    drag = false;
+    rail.dataset.moved = moved ? '1' : '';
+    setTimeout(() => rail.classList.remove('dragging'), 40);
+  });
+});
+addEventListener('resize', () => Object.keys(RAILS).forEach(railUpdate));
+
+/* ══════════ lightbox ══════════ */
+const lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap');
+function openLb(src, cap){
+  lbImg.src = src; lbImg.alt = cap || '';
+  lbCap.textContent = cap || '';
+  lb.classList.add('open');
+  document.documentElement.classList.add('lb-open');
+  $('#lbX').focus();
+}
+function closeLb(){
+  lb.classList.remove('open');
+  document.documentElement.classList.remove('lb-open');
+  setTimeout(() => { lbImg.src = ''; }, 400);
+}
+function bindCards(){
+  $$('.pcard, .fcard').forEach(c => {
+    if (c.dataset.bound) return;
+    c.dataset.bound = '1';
+    c.addEventListener('click', () => {
+      const rail = c.closest('.rail');
+      if (rail && rail.dataset.moved) return;
+      const cap = c.querySelector('h4')?.textContent || c.querySelector('img')?.alt || '';
+      openLb(c.dataset.full, cap);
+    });
+  });
+}
+$('#lbX').addEventListener('click', closeLb);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* ══════════ dock ══════════ */
+let dockOff = sessionStorage.getItem('rv-dock') === 'off';
+$('#dockX').addEventListener('click', () => {
+  dockOff = true; sessionStorage.setItem('rv-dock','off');
+  $('#dock').classList.remove('show');
+});
+
+/* ══════════ scroll ══════════ */
+const pillV = $('#pillVisuals'), pillM = $('#pillMono');
+function fill(words, el){
+  if (!words.length || !el) return;
+  const r = el.getBoundingClientRect(), h = vh();
+  const start = h*.84, end = h*.3;
+  const p = Math.min(Math.max((start - r.top)/(start - end), 0), 1);
+  const lit = Math.floor(p * words.length);
+  words.forEach((w,i) => w.classList.toggle('lit', i < lit));
+}
+function onScroll(){
+  const y = scrollY, h = vh() || 1;
+  fill(stWords, $('#statement'));
+  fill(monoWords, $('#monoLede'));
+
+  const vr = $('#visuals').getBoundingClientRect();
+  const mr = $('#mono').getBoundingClientRect();
+  const mid = h * .4;
+  pillM.classList.toggle('on', mr.top <= mid && mr.bottom > mid);
+  pillV.classList.toggle('on', vr.top <= mid && vr.bottom > mid && !(mr.top <= mid && mr.bottom > mid));
+
+  $('#topBtn').classList.toggle('show', y > h*1.4);
+  const nearEnd = y + h > document.body.scrollHeight - h*1.1;
+  $('#dock').classList.toggle('show', !dockOff && y > h*1.1 && !nearEnd);
+}
+addEventListener('scroll', onScroll, {passive:true});
+addEventListener('resize', onScroll);
+$('#topBtn').addEventListener('click', () => scrollTo({top:0, behavior: reduced ? 'auto' : 'smooth'}));
+
+/* ══════════ init ══════════ */
+applyLang();
+Object.keys(RAILS).forEach(railUpdate);
+onScroll();
+})();
+</script>
 </body>
 </html>
