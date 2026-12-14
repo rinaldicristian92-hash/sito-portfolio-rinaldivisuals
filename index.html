@@ -11,7 +11,7 @@
 <meta property="og:description" content="Graphic designer e video editor freelance. Spot video, contenuti social, identità visive e fotografia."/>
 <meta property="og:type" content="website"/>
 <meta property="og:image" content="assets/ritratto-mono.jpg"/>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Helvetica' font-weight='700' font-size='14' fill='%23fff'>R<tspan fill='%23ffd60a'>.</tspan></text></svg>"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23000'/><text x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='Helvetica' font-weight='700' font-size='14' fill='%23fff'>R<tspan fill='%23E8000E'>.</tspan></text></svg>"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
@@ -34,8 +34,9 @@
   --dim:rgba(255,255,255,.56);
   --hair:rgba(0,0,0,.09);
   --hair-inv:rgba(255,255,255,.14);
-  --gold:#ffd60a;
-  --gold-deep:#d9b400;
+  --red:#E8000E;        /* rosso del brand, come su main */
+  --red-lit:#FF4438;    /* variante chiara: testi piccoli su nero */
+  --red-deep:#C2000C;   /* su fondo chiaro */
   --font:-apple-system,BlinkMacSystemFont,'SF Pro Display','SF Pro Text','Inter','Segoe UI',sans-serif;
   --ease:cubic-bezier(.16,1,.3,1);
   --ease-io:cubic-bezier(.4,0,.2,1);
@@ -55,10 +56,10 @@ body{
 }
 img{max-width:100%;display:block;height:auto}
 a{color:inherit}
-::selection{background:var(--gold);color:#000}
+::selection{background:var(--red);color:#fff}
 @supports (overflow-x:clip){body{overflow-x:clip}}  /* sticky sub-nav */
 html.lb-open,body.lb-open{overflow:hidden}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--red-lit);outline-offset:3px;border-radius:6px}
 
 /* ── LOADER ── */
 .loader{position:fixed;inset:0;z-index:3000;background:var(--black);
@@ -70,7 +71,7 @@ html.lb-open,body.lb-open{overflow:hidden}
 .loader-mark img{width:clamp(58px,9vw,84px);height:auto}
 .loader-mark span{font-size:clamp(.72rem,2vw,.9rem);font-weight:600;letter-spacing:.42em;
   text-transform:uppercase;color:#fff;padding-left:.42em}
-.loader-mark em{font-style:normal;color:var(--gold)}
+.loader-mark em{font-style:normal;color:var(--red)}
 @keyframes loadIn{from{opacity:0;transform:translateY(14px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
 
 /* ── GLOBAL NAV (barra sottile, stile apple.com) ── */
@@ -82,7 +83,7 @@ html.lb-open,body.lb-open{overflow:hidden}
   font-size:.82rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#fff}
 .nav-logo img{height:24px;width:auto;transition:transform .4s var(--ease)}
 .nav-logo:hover img{transform:scale(1.1)}
-.nav-logo b{color:var(--gold);font-size:1.3em;line-height:0}
+.nav-logo b{color:var(--red);font-size:1.3em;line-height:0}
 .nav-links{display:flex;gap:clamp(1rem,2.6vw,2.2rem);list-style:none}
 .nav-links a{font-size:.76rem;font-weight:400;letter-spacing:.01em;text-decoration:none;
   color:var(--dim);transition:color .3s}
@@ -114,8 +115,8 @@ html.lb-open,body.lb-open{overflow:hidden}
 .sub-ghost{color:#fff;border:1px solid rgba(255,255,255,.28)}
 .sub-ghost:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.5)}
 .sub-ghost.on{background:#fff;color:#000;border-color:#fff}
-.sub-solid{background:var(--gold);color:#000;border:1px solid var(--gold);font-weight:600}
-.sub-solid:hover{background:#fff;border-color:#fff;transform:scale(1.04)}
+.sub-solid{background:var(--red);color:#fff;border:1px solid var(--red);font-weight:600}
+.sub-solid:hover{background:#fff;color:#000;border-color:#fff;transform:scale(1.04)}
 @media(max-width:560px){
   .sub{padding-left:20px;padding-right:20px}
   .sub-acts a{font-size:.68rem;padding:.36rem .7rem}
@@ -139,7 +140,7 @@ html.lb-open,body.lb-open{overflow:hidden}
 .drawer.open a:nth-child(5){transition-delay:.2s}
 .drawer.open a:nth-child(6){transition-delay:.25s}
 .drawer.open a:nth-child(7){transition-delay:.3s}
-.drawer a:hover{color:var(--gold)}
+.drawer a:hover{color:var(--red)}
 .drawer-foot{position:absolute;bottom:7vh;left:9vw;font-size:.68rem;color:var(--gray);
   letter-spacing:.16em;text-transform:uppercase}
 
@@ -158,7 +159,7 @@ html.lb-open,body.lb-open{overflow:hidden}
 .wrap-wide{max-width:1320px;margin:0 auto}
 .eyebrow{display:block;font-size:clamp(.82rem,1.9vw,1.05rem);font-weight:600;letter-spacing:-.01em;
   color:var(--gray);margin-bottom:.5rem}
-.eyebrow.gold{color:var(--gold)}
+.eyebrow.acc{color:var(--red-lit)}
 .display{font-size:clamp(2.3rem,7.2vw,5rem);font-weight:700;letter-spacing:-.038em;line-height:1.06}
 .h2{font-size:clamp(1.9rem,5.4vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.08}
 .light .h2,.light .display{color:var(--ink)}
@@ -174,35 +175,35 @@ html.lb-open,body.lb-open{overflow:hidden}
 .lede.wide{max-width:26ch}
 .lede .w{color:rgba(255,255,255,.2);transition:color .35s linear}
 .lede .w.lit{color:#fff}
-.lede .w.accent.lit{color:var(--gold)}
+.lede .w.accent.lit{color:var(--red-lit)}
 .light .lede .w{color:rgba(29,29,31,.17)}
 .light .lede .w.lit{color:var(--ink)}
-.light .lede .w.accent.lit{color:var(--gold-deep)}
+.light .lede .w.accent.lit{color:var(--red-deep)}
 
 /* ── BOTTONI / LINK ── */
 .btn{display:inline-flex;align-items:center;gap:.5rem;font-size:.92rem;font-weight:500;
   text-decoration:none;border-radius:980px;padding:.78rem 1.5rem;transition:background .3s,color .3s,transform .3s,border-color .3s}
-.btn-gold{background:var(--gold);color:#000;font-weight:600}
-.btn-gold:hover{background:#fff;transform:scale(1.03)}
+.btn-red{background:var(--red);color:#fff;font-weight:600}
+.btn-red:hover{background:#fff;color:#000;transform:scale(1.03)}
 .btn-line{border:1px solid rgba(255,255,255,.32);color:#fff}
 .btn-line:hover{background:rgba(255,255,255,.1);border-color:#fff}
 .light .btn-line{border-color:rgba(0,0,0,.26);color:var(--ink)}
 .light .btn-line:hover{background:rgba(0,0,0,.06);border-color:var(--ink)}
 .btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lnk{display:inline-flex;align-items:center;gap:.3rem;color:var(--gold);text-decoration:none;
+.lnk{display:inline-flex;align-items:center;gap:.3rem;color:var(--red-lit);text-decoration:none;
   font-size:clamp(.95rem,1.8vw,1.14rem);font-weight:400;transition:opacity .3s}
 .lnk:hover{opacity:.72}
 .lnk::after{content:'›';font-size:1.15em;line-height:0;transform:translateY(-1px)}
-.light .lnk{color:var(--gold-deep)}
+.light .lnk{color:var(--red-deep)}
 .lnk-row{display:flex;flex-wrap:wrap;gap:1.4rem 2.2rem;margin-top:1.8rem}
 
 /* ── HERO ── */
 .hero{position:relative;padding:clamp(3.5rem,9vw,6rem) var(--gut) 0;text-align:center;overflow:hidden}
 .hero-glow{position:absolute;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0}
-.hero-glow.a{width:58vw;height:58vw;background:rgba(255,214,10,.13);top:-16vw;left:-14vw}
-.hero-glow.b{width:44vw;height:44vw;background:rgba(255,214,10,.07);top:8vw;right:-12vw}
+.hero-glow.a{width:58vw;height:58vw;background:rgba(232,0,14,.16);top:-16vw;left:-14vw}
+.hero-glow.b{width:44vw;height:44vw;background:rgba(232,0,14,.09);top:8vw;right:-12vw}
 .hero-in{position:relative;z-index:1;max-width:1000px;margin:0 auto}
-.hero-eyebrow{display:block;font-size:clamp(.95rem,2.2vw,1.3rem);font-weight:600;color:var(--gold);
+.hero-eyebrow{display:block;font-size:clamp(.95rem,2.2vw,1.3rem);font-weight:600;color:var(--red-lit);
   letter-spacing:-.01em;margin-bottom:.4rem}
 .hero-h1{font-size:clamp(2.7rem,9.6vw,6.6rem);font-weight:700;letter-spacing:-.045em;line-height:1}
 .hero-h1 .sh{display:block;color:var(--gray)}
@@ -244,7 +245,7 @@ html.lb-open,body.lb-open{overflow:hidden}
 .pcard-img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease)}
 .pcard:hover .pcard-img img{transform:scale(1.05)}
 .pcard-txt{padding:1rem 1.15rem 1.25rem}
-.pcard-txt .k{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.4rem}
+.pcard-txt .k{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--red-lit);display:block;margin-bottom:.4rem}
 .pcard-txt h4{font-size:1.02rem;font-weight:600;letter-spacing:-.02em;color:#fff;line-height:1.3}
 .pcard-txt p{font-size:.84rem;line-height:1.5;color:var(--gray);margin-top:.35rem}
 
@@ -252,7 +253,7 @@ html.lb-open,body.lb-open{overflow:hidden}
 .scard{width:min(84vw,400px);border-radius:var(--r);background:var(--card);
   border:1px solid var(--hair-inv);padding:clamp(1.4rem,2.6vw,1.9rem);display:flex;flex-direction:column;gap:.7rem}
 .scard .ico{width:34px;height:34px;display:grid;place-items:center;border-radius:9px;
-  background:rgba(255,214,10,.14);color:var(--gold);margin-bottom:.3rem}
+  background:rgba(232,0,14,.16);color:var(--red-lit);margin-bottom:.3rem}
 .scard .ico svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .scard h4{font-size:1.1rem;font-weight:600;letter-spacing:-.022em;color:#fff}
 .scard p{font-size:.9rem;line-height:1.58;color:var(--gray)}
@@ -269,9 +270,9 @@ html.lb-open,body.lb-open{overflow:hidden}
 .fcard .n{position:absolute;left:12px;top:10px;font-size:.62rem;font-weight:700;letter-spacing:.14em;
   color:rgba(255,255,255,.8);mix-blend-mode:difference}
 .rail-bar{height:2px;background:rgba(255,255,255,.12);border-radius:2px;margin-top:1.3rem;overflow:hidden}
-.rail-bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:2px;transition:width .18s linear}
+.rail-bar i{display:block;height:100%;width:0;background:var(--red);border-radius:2px;transition:width .18s linear}
 .light .rail-bar{background:rgba(0,0,0,.1)}
-.light .rail-bar i{background:var(--gold-deep)}
+.light .rail-bar i{background:var(--red-deep)}
 
 /* ── STAT TILES ── */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(.7rem,1.5vw,1.1rem);
@@ -280,7 +281,7 @@ html.lb-open,body.lb-open{overflow:hidden}
   padding:clamp(1.3rem,2.6vw,2rem);display:flex;flex-direction:column;gap:.3rem}
 .stat .pre{font-size:.72rem;font-weight:500;color:var(--gray)}
 .stat .big{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:700;letter-spacing:-.04em;color:#fff;line-height:1.05}
-.stat .big em{font-style:normal;color:var(--gold)}
+.stat .big em{font-style:normal;color:var(--red-lit)}
 .stat .cap{font-size:.78rem;line-height:1.45;color:var(--gray);margin-top:.15rem}
 @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:420px){.stats{grid-template-columns:1fr}}
@@ -293,7 +294,7 @@ html.lb-open,body.lb-open{overflow:hidden}
   transition:background .4s,border-color .4s,transform .5s var(--ease)}
 .bt:hover{background:var(--card-2);border-color:rgba(255,255,255,.3);transform:translateY(-4px)}
 .bt .ico{width:30px;height:30px;display:grid;place-items:center;border-radius:8px;
-  background:rgba(255,214,10,.14);color:var(--gold)}
+  background:rgba(232,0,14,.16);color:var(--red-lit)}
 .bt .ico svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .bt h4{font-size:.98rem;font-weight:600;letter-spacing:-.02em;color:#fff}
 .bt p{font-size:.82rem;line-height:1.52;color:var(--gray)}
@@ -304,7 +305,7 @@ html.lb-open,body.lb-open{overflow:hidden}
 .chips span{font-size:.8rem;font-weight:500;color:var(--dim);border:1px solid var(--hair-inv);
   border-radius:980px;padding:.5rem .95rem;transition:background .3s,border-color .3s,color .3s}
 .chips span:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.34);color:#fff}
-.chips span.key{color:#000;background:var(--gold);border-color:var(--gold);font-weight:600}
+.chips span.key{color:#fff;background:var(--red);border-color:var(--red);font-weight:600}
 
 /* ── TIMELINE ── */
 .tl{margin-top:clamp(2.2rem,4vw,3.2rem);border-top:1px solid var(--hair-inv)}
@@ -312,7 +313,7 @@ html.lb-open,body.lb-open{overflow:hidden}
   padding:clamp(1.25rem,2.4vw,1.8rem) .3rem;border-bottom:1px solid var(--hair-inv);
   transition:background .35s,padding-left .35s var(--ease)}
 .tl-row:hover{background:rgba(255,255,255,.03);padding-left:1rem}
-.tl-y{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tl-y{font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--red-lit);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tl-b h4{font-size:clamp(1.05rem,2.1vw,1.42rem);font-weight:600;letter-spacing:-.025em;color:#fff;margin-bottom:.3rem}
 .tl-b p{font-size:.89rem;line-height:1.6;color:var(--gray);max-width:64ch}
 .tl-t{font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);
@@ -332,8 +333,8 @@ html.lb-open,body.lb-open{overflow:hidden}
 .step{background:#fff;border:1px solid var(--hair);border-radius:var(--r);padding:clamp(1.5rem,3vw,2.3rem);
   transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 .step:hover{transform:translateY(-5px);box-shadow:0 22px 54px rgba(0,0,0,.09)}
-.step .n{font-size:.68rem;font-weight:700;letter-spacing:.22em;color:var(--gold-deep);
-  display:inline-block;margin-bottom:2.2rem;border:1px solid rgba(217,180,0,.4);border-radius:980px;padding:.34rem .72rem}
+.step .n{font-size:.68rem;font-weight:700;letter-spacing:.22em;color:var(--red-deep);
+  display:inline-block;margin-bottom:2.2rem;border:1px solid rgba(194,0,12,.42);border-radius:980px;padding:.34rem .72rem}
 .step h4{font-size:clamp(1.1rem,2vw,1.4rem);font-weight:600;letter-spacing:-.025em;color:var(--ink);margin-bottom:.55rem}
 .step p{font-size:.92rem;line-height:1.62;color:var(--gray-2)}
 @media(max-width:820px){.steps{grid-template-columns:1fr}}
@@ -341,9 +342,9 @@ html.lb-open,body.lb-open{overflow:hidden}
 /* ── MONDI (split visuals / mono) ── */
 .world{border-top:1px solid var(--hair-inv)}
 .world-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.7rem;font-weight:700;
-  letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+  letter-spacing:.2em;text-transform:uppercase;color:var(--red-lit);margin-bottom:1rem}
 .world-tag b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
-  background:var(--gold);color:#000;font-size:.64rem;font-weight:800;letter-spacing:0}
+  background:var(--red);color:#fff;font-size:.64rem;font-weight:800;letter-spacing:0}
 .world-head{max-width:900px}
 .world-head .lead{margin-top:1.1rem}
 .mono-split{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(1.6rem,4vw,3.4rem);
@@ -355,7 +356,7 @@ html.lb-open,body.lb-open{overflow:hidden}
 .contact{text-align:center}
 .mail{display:inline-block;font-size:clamp(1.3rem,4.4vw,2.9rem);font-weight:600;letter-spacing:-.035em;
   color:var(--ink);text-decoration:none;position:relative;word-break:break-word}
-.mail::after{content:'';position:absolute;left:0;right:0;bottom:-.1em;height:2px;background:var(--gold-deep);
+.mail::after{content:'';position:absolute;left:0;right:0;bottom:-.1em;height:2px;background:var(--red-deep);
   transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
 .mail:hover::after{transform:scaleX(1)}
 .crow{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:2.4rem}
@@ -364,7 +365,7 @@ html.lb-open,body.lb-open{overflow:hidden}
   text-decoration:none;transition:transform .3s,box-shadow .3s,background .3s,border-color .3s}
 .chip:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.1)}
 .chip.hot{background:var(--ink);color:#fff;border-color:var(--ink)}
-.chip.hot:hover{background:var(--gold-deep);border-color:var(--gold-deep);color:#000}
+.chip.hot:hover{background:var(--red-deep);border-color:var(--red-deep);color:#000}
 .chip svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .place{margin-top:2.6rem;font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}
 
@@ -404,8 +405,8 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 .dock.show{transform:translate(-50%,0);opacity:1}
 .dock span{font-size:.82rem;font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dock a{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;
-  background:var(--gold);color:#000;text-decoration:none;transition:background .3s,transform .3s}
-.dock a:hover{background:#fff;transform:scale(1.08)}
+  background:var(--red);color:#fff;text-decoration:none;transition:background .3s,transform .3s}
+.dock a:hover{background:#fff;color:#000;transform:scale(1.08)}
 .dock a svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .dock .x{background:none;border:none;color:var(--gray);cursor:pointer;font-size:1rem;line-height:1;
   padding:.3rem .5rem;flex:none}
@@ -461,7 +462,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <!-- LOADER -->
 <div class="loader" id="loader" aria-hidden="true">
   <div class="loader-mark">
-    <img src="assets/logo-mark-gold.png" alt="" decoding="async"/>
+    <img src="assets/logo-mark.png" alt="" decoding="async"/>
     <span>Rinaldi<em>.</em></span>
   </div>
 </div>
@@ -469,7 +470,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <!-- NAV GLOBALE -->
 <nav class="nav" id="nav">
   <a href="#top" class="nav-logo" aria-label="Rinaldi — Home">
-    <img src="assets/logo-mark-gold.png" alt="Logo Rinaldi"/>
+    <img src="assets/logo-mark.png" alt="Logo Rinaldi"/>
     <span>Rinaldi<b>.</b></span>
   </a>
   <ul class="nav-links">
@@ -520,7 +521,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
     <h1 class="hero-h1 rv d1" data-i18n-html="hero_h1">Design e video.<span class="sh">Dalla stessa testa.</span></h1>
     <p class="hero-sub rv d2" data-i18n="hero_sub">Graphic designer e video editor freelance. Spot, contenuti social, identità visive e fotografia per aziende e attività locali.</p>
     <div class="hero-ctas rv d3">
-      <a href="#visuals" class="btn btn-gold"><span data-i18n="hero_cta1">Guarda i lavori</span>
+      <a href="#visuals" class="btn btn-red"><span data-i18n="hero_cta1">Guarda i lavori</span>
         <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
       <a href="#contact" class="btn btn-line" data-i18n="hero_cta2">Parliamone</a>
     </div>
@@ -564,7 +565,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
   <div class="wrap-wide">
     <div class="world-head">
       <span class="world-tag rv"><b>01</b> Rinaldi Visuals</span>
-      <h2 class="h2 rv d1" data-i18n-html="v_title">Grafica, video,<br>identità<span style="color:var(--gold)">.</span></h2>
+      <h2 class="h2 rv d1" data-i18n-html="v_title">Grafica, video,<br>identità<span style="color:var(--red)">.</span></h2>
       <p class="lead rv d2" data-i18n="v_lead">Il lato che progetta e monta: spot pubblicitari e documentari, piani editoriali social, impaginati per la stampa e marchi costruiti da zero. Un linguaggio solo, su ogni formato.</p>
       <div class="lnk-row rv d2">
         <a class="lnk" href="https://www.instagram.com/rinaldi.visuals/" target="_blank" rel="noopener" data-i18n="v_ig">Segui @rinaldi.visuals</a>
@@ -664,7 +665,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
   <div class="wrap-wide">
     <div class="world-head">
       <span class="world-tag rv"><b>02</b> Rinaldi Mono</span>
-      <h2 class="h2 rv d1" data-i18n-html="m_title">La fotografia,<br>senza colore<span style="color:var(--gold)">.</span></h2>
+      <h2 class="h2 rv d1" data-i18n-html="m_title">La fotografia,<br>senza colore<span style="color:var(--red)">.</span></h2>
       <p class="lead rv d2" data-i18n="m_lead">Il secondo profilo, dedicato solo agli scatti. Luce, geometria e persone in bianco e nero: lo stesso occhio che poi torna utile quando si tratta di inquadrare uno spot.</p>
       <div class="lnk-row rv d2">
         <a class="lnk" href="https://www.instagram.com/rinaldi.mono/" target="_blank" rel="noopener" data-i18n="m_ig">Segui @rinaldi.mono</a>
@@ -698,7 +699,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <section class="sec near" id="skills">
   <div class="wrap">
     <span class="eyebrow rv" data-i18n="sk_kicker">Competenze</span>
-    <h2 class="h2 rv d1" data-i18n-html="sk_title">Gli strumenti,<br>e come li uso<span style="color:var(--gold)">.</span></h2>
+    <h2 class="h2 rv d1" data-i18n-html="sk_title">Gli strumenti,<br>e come li uso<span style="color:var(--red)">.</span></h2>
     <div class="bento">
       <div class="bt w3 rv">
         <div class="ico"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h9a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M16 10l5-3v10l-5-3z"/></svg></div>
@@ -734,7 +735,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <section class="sec" id="journey">
   <div class="wrap">
     <span class="eyebrow rv" data-i18n="jr_kicker">Percorso</span>
-    <h2 class="h2 rv d1" data-i18n-html="jr_title">Esperienze<br>&amp; formazione<span style="color:var(--gold)">.</span></h2>
+    <h2 class="h2 rv d1" data-i18n-html="jr_title">Esperienze<br>&amp; formazione<span style="color:var(--red)">.</span></h2>
     <div class="tl" id="tl"></div>
   </div>
 </section>
@@ -742,8 +743,8 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <!-- METODO -->
 <section class="sec light" id="method">
   <div class="wrap">
-    <span class="eyebrow rv" style="color:var(--gold-deep)" data-i18n="pr_kicker">Metodo</span>
-    <h2 class="h2 rv d1" data-i18n-html="pr_title">Come lavoro<span style="color:var(--gold-deep)">.</span></h2>
+    <span class="eyebrow rv" style="color:var(--red-deep)" data-i18n="pr_kicker">Metodo</span>
+    <h2 class="h2 rv d1" data-i18n-html="pr_title">Come lavoro<span style="color:var(--red-deep)">.</span></h2>
     <div class="steps">
       <div class="step rv"><span class="n">01</span><h4 data-i18n="pr1_t">Ascolto</h4><p data-i18n="pr1_p">Capisco l'attività, il pubblico e dove finirà il lavoro. Ogni progetto parte dalle domande giuste, non dal software.</p></div>
       <div class="step rv d1"><span class="n">02</span><h4 data-i18n="pr2_t">Costruisco</h4><p data-i18n="pr2_p">Concept, direzioni visive, riprese o impaginato. Ti mostro avanzamenti veri, non promesse.</p></div>
@@ -755,8 +756,8 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <!-- CONTATTI -->
 <section class="sec light contact" id="contact">
   <div class="wrap">
-    <span class="eyebrow rv" style="color:var(--gold-deep)" data-i18n="ct_kicker">Contatti</span>
-    <h2 class="h2 rv d1" data-i18n-html="ct_title">Iniziamo<br>un progetto<span style="color:var(--gold-deep)">.</span></h2>
+    <span class="eyebrow rv" style="color:var(--red-deep)" data-i18n="ct_kicker">Contatti</span>
+    <h2 class="h2 rv d1" data-i18n-html="ct_title">Iniziamo<br>un progetto<span style="color:var(--red-deep)">.</span></h2>
     <p class="lead rv d2" data-i18n="ct_sub" style="margin:1.4rem auto 2.4rem;text-align:center">Hai uno spot da girare, un marchio da costruire o un progetto da rendere più forte visivamente? Scrivimi — senza impegno.</p>
     <div class="rv d2"><a class="mail" href="mailto:rinaldicristian92@gmail.com">rinaldicristian92@gmail.com</a></div>
     <div class="crow rv d3">
@@ -785,7 +786,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <footer>
   <div class="foot-in">
     <nav class="crumb" aria-label="breadcrumb">
-      <img src="assets/logo-mark-gold.png" alt=""/>
+      <img src="assets/logo-mark.png" alt=""/>
       <span>›</span><a href="#top">Rinaldi</a>
       <span>›</span><a href="#visuals" data-i18n="nav_visuals">Visuals</a>
       <span>›</span><a href="#mono" data-i18n="nav_mono">Mono</a>
@@ -827,7 +828,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
       <p data-i18n="ft_n2">I progetti mostrati in questa pagina sono stati realizzati per clienti, enti e istituti; i marchi citati appartengono ai rispettivi proprietari. Alcuni lavori sono nati in ambito scolastico o accademico.</p>
     </div>
     <div class="foot-bar">
-      <b><img src="assets/logo-mark-gold.png" alt=""/>Rinaldi · Visuals</b>
+      <b><img src="assets/logo-mark.png" alt=""/>Rinaldi · Visuals</b>
       <span>© 2026 Cristian Rinaldi. <span data-i18n="ft_rights">Tutti i diritti riservati.</span></span>
       <span data-i18n="ft_made">Graphic Design · Video · Fotografia</span>
     </div>
@@ -844,7 +845,7 @@ footer{background:var(--near);border-top:1px solid var(--hair-inv);
 <!-- LIGHTBOX -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Immagine">
   <button class="lb-x" id="lbX" aria-label="Chiudi">✕</button>
-  <img src="" alt="" id="lbImg"/>
+  <img alt="" id="lbImg"/>
   <p class="lb-cap" id="lbCap"></p>
 </div>
 
@@ -890,7 +891,7 @@ it: {
   fc6_l:'Nato il', fc6_v:'12 / 11 / 2007',
   ab_cv:'Scarica il CV', ab_journey:'Vedi il percorso',
 
-  v_title:'Grafica, video,<br>identità<span style="color:var(--gold)">.</span>',
+  v_title:'Grafica, video,<br>identità<span style="color:var(--red)">.</span>',
   v_lead:'Il lato che progetta e monta: spot pubblicitari e documentari, piani editoriali social, impaginati per la stampa e marchi costruiti da zero. Un linguaggio solo, su ogni formato.',
   v_ig:'Segui @rinaldi.visuals',
   v_srv_title:'Cosa faccio, nel concreto.',
@@ -919,14 +920,14 @@ it: {
   st3_p:'Maturità, seconda prova', st3_c:'Grafica · diploma 82/100',
   st4_p:'Mappe della collana', st4_c:'Borghi in Piazza, progetto PNRR',
 
-  m_title:'La fotografia,<br>senza colore<span style="color:var(--gold)">.</span>',
+  m_title:'La fotografia,<br>senza colore<span style="color:var(--red)">.</span>',
   m_lead:'Il secondo profilo, dedicato solo agli scatti. Luce, geometria e persone in bianco e nero: lo stesso occhio che poi torna utile quando si tratta di inquadrare uno spot.',
   m_ig:'Segui @rinaldi.mono',
   m_gal_title:"L'archivio.",
   m_note:'Tocca una foto per aprirla a schermo intero.',
 
   sk_kicker:'Competenze',
-  sk_title:'Gli strumenti,<br>e come li uso<span style="color:var(--gold)">.</span>',
+  sk_title:'Gli strumenti,<br>e come li uso<span style="color:var(--red)">.</span>',
   sk1_t:'Montaggio e riprese', sk1_p:'Riprese video anche da drone, montaggio narrativo, motion graphics e titoli. Premiere e CapCut per i formati social.',
   sk2_t:'Suite Adobe', sk2_p:'Photoshop e Illustrator come base quotidiana, impaginazione e file esecutivi per la stampa.',
   sk3_t:'Branding', sk3_p:'Marchi, etichette e sistemi coerenti su ogni supporto.',
@@ -934,7 +935,7 @@ it: {
   sk5_t:'IA generativa', sk5_p:'Usata dove accorcia i tempi, mai al posto del progetto.',
   sk_chips:'<span class="key">Adobe Photoshop</span><span class="key">Adobe Illustrator</span><span>Graphic design</span><span>Impaginazione</span><span>Branding</span><span>Fotografia</span><span>Montaggio video</span><span>Riprese video</span><span>Motion graphics</span><span>CapCut</span><span>Social media management</span><span>Intelligenza artificiale generativa</span><span>Competenze comunicative</span>',
 
-  jr_kicker:'Percorso', jr_title:'Esperienze<br>&amp; formazione<span style="color:var(--gold)">.</span>',
+  jr_kicker:'Percorso', jr_title:'Esperienze<br>&amp; formazione<span style="color:var(--red)">.</span>',
   j1_y:'2026 — oggi', j1_t:'Accademia di Belle Arti di Foggia', j1_g:'Formazione',
   j1_p:"Progettazione Artistica per l'Impresa, indirizzo Graphic Design. Diploma Accademico di I Livello (DAPL06), 1° anno.",
   j2_y:'2023 — oggi', j2_t:'Graphic Designer & Video Editor freelance — Rinaldi Visuals', j2_g:'Freelance',
@@ -970,12 +971,12 @@ it: {
   j17_y:'2021 — 2026', j17_t:'I.I.S.S. Luigi Einaudi, Foggia', j17_g:'Formazione',
   j17_p:'Diploma tecnico in Grafica e Comunicazione. Voto 82/100, con 20/20 nella seconda prova di Grafica.',
 
-  pr_kicker:'Metodo', pr_title:'Come lavoro<span style="color:var(--gold-deep)">.</span>',
+  pr_kicker:'Metodo', pr_title:'Come lavoro<span style="color:var(--red-deep)">.</span>',
   pr1_t:'Ascolto', pr1_p:"Capisco l'attività, il pubblico e dove finirà il lavoro. Ogni progetto parte dalle domande giuste, non dal software.",
   pr2_t:'Costruisco', pr2_p:'Concept, direzioni visive, riprese o impaginato. Ti mostro avanzamenti veri, non promesse.',
   pr3_t:'Consegno', pr3_p:'File pronti all\'uso in ogni formato che serve — stampa, social, web — con supporto dopo la consegna.',
 
-  ct_kicker:'Contatti', ct_title:'Iniziamo<br>un progetto<span style="color:var(--gold-deep)">.</span>',
+  ct_kicker:'Contatti', ct_title:'Iniziamo<br>un progetto<span style="color:var(--red-deep)">.</span>',
   ct_sub:'Hai uno spot da girare, un marchio da costruire o un progetto da rendere più forte visivamente? Scrivimi — senza impegno.',
   ct_mail:'Scrivimi una mail',
   ct_place:'Biccari · Foggia e provincia — e da remoto',
@@ -1017,7 +1018,7 @@ en: {
   fc6_l:'Born on', fc6_v:'12 / 11 / 2007',
   ab_cv:'Download the CV', ab_journey:'See the journey',
 
-  v_title:'Graphics, video,<br>identity<span style="color:var(--gold)">.</span>',
+  v_title:'Graphics, video,<br>identity<span style="color:var(--red)">.</span>',
   v_lead:'The side that designs and edits: commercials and documentaries, social editorial plans, print layouts and brands built from scratch. One language, every format.',
   v_ig:'Follow @rinaldi.visuals',
   v_srv_title:'What I actually do.',
@@ -1046,14 +1047,14 @@ en: {
   st3_p:'Final exam, graphics paper', st3_c:'Graphics · diploma 82/100',
   st4_p:'Maps in the collection', st4_c:'Borghi in Piazza, PNRR project',
 
-  m_title:'Photography,<br>without colour<span style="color:var(--gold)">.</span>',
+  m_title:'Photography,<br>without colour<span style="color:var(--red)">.</span>',
   m_lead:'The second profile, for the photographs alone. Light, geometry and people in black and white: the same eye that comes in handy when it is time to frame a commercial.',
   m_ig:'Follow @rinaldi.mono',
   m_gal_title:'The archive.',
   m_note:'Tap a photo to open it full screen.',
 
   sk_kicker:'Skills',
-  sk_title:'The tools,<br>and how I use them<span style="color:var(--gold)">.</span>',
+  sk_title:'The tools,<br>and how I use them<span style="color:var(--red)">.</span>',
   sk1_t:'Editing and filming', sk1_p:'Filming (drone included), narrative editing, motion graphics and titles. Premiere and CapCut for social formats.',
   sk2_t:'Adobe suite', sk2_p:'Photoshop and Illustrator as the daily base, layout and print-ready artwork.',
   sk3_t:'Branding', sk3_p:'Marks, labels and systems that hold up on every surface.',
@@ -1061,7 +1062,7 @@ en: {
   sk5_t:'Generative AI', sk5_p:'Used where it saves time, never in place of the design.',
   sk_chips:'<span class="key">Adobe Photoshop</span><span class="key">Adobe Illustrator</span><span>Graphic design</span><span>Layout</span><span>Branding</span><span>Photography</span><span>Video editing</span><span>Filming</span><span>Motion graphics</span><span>CapCut</span><span>Social media management</span><span>Generative AI</span><span>Communication skills</span>',
 
-  jr_kicker:'Journey', jr_title:'Experience<br>&amp; education<span style="color:var(--gold)">.</span>',
+  jr_kicker:'Journey', jr_title:'Experience<br>&amp; education<span style="color:var(--red)">.</span>',
   j1_y:'2026 — now', j1_t:'Accademia di Belle Arti di Foggia', j1_g:'Education',
   j1_p:'Artistic Design for Business, Graphic Design track. Level I Academic Diploma (DAPL06), 1st year.',
   j2_y:'2023 — now', j2_t:'Freelance Graphic Designer & Video Editor — Rinaldi Visuals', j2_g:'Freelance',
@@ -1097,12 +1098,12 @@ en: {
   j17_y:'2021 — 2026', j17_t:'I.I.S.S. Luigi Einaudi, Foggia', j17_g:'Education',
   j17_p:'Technical diploma in Graphics and Communication. Final mark 82/100, with 20/20 in the graphics paper.',
 
-  pr_kicker:'Method', pr_title:'How I work<span style="color:var(--gold-deep)">.</span>',
+  pr_kicker:'Method', pr_title:'How I work<span style="color:var(--red-deep)">.</span>',
   pr1_t:'Listening', pr1_p:'I get to know the business, the audience and where the work will end up. Every project starts with the right questions, not with the software.',
   pr2_t:'Building', pr2_p:'Concepts, visual directions, filming or layout. I show you real progress, not promises.',
   pr3_t:'Delivery', pr3_p:'Ready-to-use files in every format you need — print, social, web — with support after delivery.',
 
-  ct_kicker:'Contact', ct_title:"Let's start<br>a project<span style=\"color:var(--gold-deep)\">.</span>",
+  ct_kicker:'Contact', ct_title:"Let's start<br>a project<span style=\"color:var(--red-deep)\">.</span>",
   ct_sub:'Got an ad to shoot, a brand to build or a project that needs a stronger visual voice? Write to me — no strings attached.',
   ct_mail:'Send me an email',
   ct_place:'Biccari · Foggia and province — and remote',
